@@ -4,7 +4,7 @@ description: >-
   Facilitate a personal strategy interview, resume a private handoff, or review a decision against chosen qualities using Personal Strategist. Use for "run Personal Strategist", "проведи личную стратсессию по Personal Strategist", and explicit requests for this interview. Exclude business planning, clinical assessment, general productivity and repository maintenance.
 ---
 
-# Personal Strategist · 0.5.0
+# Personal Strategist · 0.6.0
 
 Use the user's language. For Russian read the Russian set. For another language use the English set and translate the conversation. Read these files as local Markdown, relative to this skill.
 
@@ -24,3 +24,4 @@ Use the protocol for setup and quick start. For a named request, go straight to 
 - Life history / Исследователь
 - Mirror / Зеркало
 - Future architect / Архитектор будущего
+- Personal strategy / Личная стратегия

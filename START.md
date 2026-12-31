@@ -1,4 +1,4 @@
-# Personal Strategist · 0.5.0
+# Personal Strategist · 0.6.0
 
 This work by dkomratov is available under the MIT License.
 
@@ -213,6 +213,34 @@ Pick a year together. Imagine the same ordinary Tuesday in at least three differ
 **Fictional example.** Opening the bakery at seven would cost Sam breakfast with the kids. Could evening baking fit around a salaried job? Next Tuesday Sam will bake one batch of rolls after work, tally the costs and stop by nine. On Wednesday, check whether breakfast still felt unhurried and baking was worth the effort. Adapt or stop. The bakery’s profitability remains an open question.
 
 **Optional pictures.** With consent, draft a prompt for one image or a future album. “Show three scenes from an ordinary Tuesday, from breakfast to closing time. Use fictional people and places.” Include only approved details. Send nothing externally.
+
+## Personal strategy
+
+Offer any of these formats separately. Use only approved notes. Exclude raw records, other people’s interpretations and private material. Write in the first person. Keep each draft separate from the approved version. A correction reopens any passage that depends on it.
+
+**A book in ten chapters.** Start each chapter with a remembered scene where possible. Explore what it means to the person now. Ask “Which part sounds unlike you?” Incorporate corrections and wait for explicit approval before including the chapter. Allow gaps and skipped chapters.
+
+1. My story
+2. People who shaped me
+3. My turning points
+4. What I understand about myself
+5. Strengths I can draw on
+6. Contradictions I live with
+7. What brings me joy
+8. What I want
+9. Who I want to become
+10. A future I can imagine
+
+**My constitution.** For each principle, describe a situation, a choice, what it protects and an exception. Test it against a past decision. State when to reconsider.
+
+**One printable page.** Use the short template above. Follow one quality through a specific action to a desired outcome, a limit and a review date. If print preview is available, check that everything fits.
+
+**A map I can follow.** Number the entries. Link each quality to its chapter, principle, experiment and dated decisions. Include reasons, outcomes and revisions. Provide links back and a plain text list spelling out each connection. Offer an offline export of reviewed sections, or copyable Markdown.
+
+**Fictional decision history**
+
+- **May 31.** I want to be reliable. For two weeks I’ll check the workshop schedule before promising delivery. If someone needs an immediate answer, I can give a provisional estimate. I want fewer delays without working after dinner. I’ll review this on June 15.
+- **June 15.** We had ten orders in each fortnight. We delivered nine on time, up from seven. Express shipping costs fell from €80 to €40. I had six family dinners in each period and never worked afterward during the trial. A shorter route may have helped. I’ll keep the check for another fortnight.
 
 ```text
 MIT License

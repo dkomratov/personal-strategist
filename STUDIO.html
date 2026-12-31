@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
-<title>Personal Strategist · 0.5.0</title>
+<title>Personal Strategist · 0.6.0</title>
 <style>
 :root {
   color-scheme: light;
@@ -220,6 +220,104 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 #output meter::-webkit-meter-bar { background:#ebe4d5; border:none; }
 #output meter::-webkit-meter-optimum-value { background:var(--teal); }
 #output meter::-webkit-meter-suboptimum-value { background:#b4551e; }
+
+.documents { width:100%; padding-bottom:1rem; border-bottom:1px solid var(--line); }
+.documents button { background:var(--navy); color:white; }
+#sheet { display:none; }
+@media print {
+  body.sheet-only > :not(#sheet) { display:none !important; }
+  #sheet { display:block; border-top:3pt solid var(--navy); padding:6mm 2mm; }
+  #sheet h1 { margin:6mm 0; font-size:22pt; color:var(--navy); }
+  #sheet p { white-space:pre-wrap; font:11pt/1.35 var(--serif); }
+}
+.strategy-map {
+  --rail: clamp(2.25rem, 6vw, 3.25rem);
+  margin: 2rem 0;
+  overflow-wrap: anywhere;
+}
+.strategy-map .map-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  padding: .65rem 0 0 var(--rail);
+}
+.strategy-map details {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: white;
+}
+.strategy-map details:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1rem - var(--rail));
+  top: 1.5rem;
+  bottom: -2.4rem;
+  border-left: 2px solid #a1b5ad;
+}
+.strategy-map summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) .65rem;
+  align-items: center;
+  gap: .1rem .65rem;
+  padding: .75rem 1rem;
+  border-radius: inherit;
+  cursor: pointer;
+  color: var(--navy);
+  list-style: none;
+}
+.strategy-map summary::-webkit-details-marker { display: none; }
+.strategy-map summary:hover { background: #f2f6f3; }
+.strategy-map summary::after {
+  content: "";
+  grid-area: 1 / 2;
+  width: .48rem;
+  height: .48rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.strategy-map .map-number {
+  position: absolute;
+  top: .5rem;
+  left: calc(1px - var(--rail));
+  width: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--paper);
+  font-weight: 700;
+}
+.strategy-map .map-label { font: bold 1.18rem/1.3 var(--serif); }
+.strategy-map .map-preview {
+  color: var(--muted);
+  font-size: .9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.strategy-map details[open] { border-color: var(--teal); }
+.strategy-map details[open] summary { background: #e2ebe7; border-radius: .4rem .4rem 0 0; }
+.strategy-map details[open] summary::after { transform: rotate(225deg); }
+.strategy-map details[open] .map-preview { display: none; }
+.strategy-map details[open] .map-number { background: var(--gold); color: var(--ink); }
+.strategy-map .map-value { display: block; padding: .75rem 1rem; white-space: pre-wrap; }
+.strategy-map details > strong { display: block; margin: .25rem 1rem -.45rem; color: var(--ochre); }
+.strategy-map .map-change {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .5rem;
+  padding: .85rem;
+}
+.strategy-map .map-change strong { grid-column: 1 / -1; }
+.strategy-map dl { margin: 0; padding: .7rem; background: #fff8e7; }
+.strategy-map dl:last-child { background: #f2f6f3; }
+.strategy-map dt { color: var(--muted); font-size: .85rem; font-weight: 700; }
+.strategy-map dd { white-space: pre-wrap; margin: .25rem 0 0; }
+@media print {
+  .strategy-map { display: none; }
+}
 </style>
 </head>
 <body>
@@ -231,7 +329,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 <path d="M1 30L19 20L26 25L35 21L47 30Z" fill="#082f45"/>
 <path d="M14 32Q22 30 23 27T31 24" stroke="#ffe69b" fill="none" stroke-width="2"/>
 </svg>
-<span>Personal Strategist</span><small>v0.5.0</small>
+<span>Personal Strategist</span><small>v0.6.0</small>
 </div>
 <div class="actions">
 <button id="load" type="button"></button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -638,6 +736,70 @@ register({
   }
 })
 }
+{
+register({
+  id: 'strategy',
+  label: ['Personal strategy', 'Личная стратегия'],
+  hint: [
+    'Write in the first person. Choose only your own words, without raw records or other people’s interpretations. Leave the box unchecked for a draft. Approval needs a quality, a principle, an action and a result.',
+    'Пиши от первого лица. Выбери свои формулировки без исходных записей и чужих трактовок. Без галочки в конце сохранится черновик. Для подтверждения нужны качество, принцип, действие и результат.'
+  ],
+  fields: [
+    ['quality', ['The quality I want to show', 'Какое качество я хочу проявлять'], 'line', false],
+    ['principle', ['My rule for a difficult choice', 'Мое правило для трудного выбора'], 'line', false],
+    ['exception', ['When I make an exception', 'Когда я делаю исключение'], 'line', false],
+    ['boundary', ['A price I refuse to pay', 'Какую цену я не хочу платить'], 'line', false],
+    ['action', ['What I will try and when', 'Что и когда я попробую'], 'line', false],
+    ['fallback', ['My smaller step if something gets in the way', 'Мой запасной шаг на случай помехи'], 'line', false],
+    ['result', ['How I will know it helped', 'По чему я замечу пользу'], 'line', false],
+    ['review', ['When I will review the result', 'Когда я проверю результат'], 'date', false],
+    ['past', ['A scene from my past', 'Эпизод из моего прошлого'], 'text', false],
+    ['people', ['People who shaped me', 'Люди, которые на меня повлияли'], 'text', false],
+    ['turn', ['My turning points', 'Мои поворотные моменты'], 'text', false],
+    ['insight', ['What I learned about myself', 'Что я понял о себе'], 'text', false],
+    ['strengths', ['What I do well', 'Мои сильные стороны'], 'text', false],
+    ['tension', ['The contradictions I live with', 'Мои противоречия'], 'text', false],
+    ['joy', ['What brings me joy', 'Что меня радует'], 'text', false],
+    ['wishes', ['What I want for myself', 'Чего я хочу для себя'], 'text', false],
+    ['future', ['An ordinary day in my future', 'Обычный день в моем будущем'], 'text', false],
+    ['previous', ['Earlier version for reference only', 'Прежняя версия только для связи'], 'ref:strategy', false],
+    ['approved', ['I confirm my wording for all three documents', 'Подтверждаю свои формулировки для всех трех документов'], 'check', false]
+  ],
+  validate(v, prior, t) {
+    if (v.approved && ['quality','principle','action','result'].some(key=>!v[key]?.trim())) {
+      return t('Enter a quality, principle, action and result or uncheck approval to keep a draft.',
+        'Укажи качество, принцип, действие и результат или сними галочку, чтобы оставить черновик.')
+    }
+    return ''
+  },
+  documents(v, t) {
+    if (v.approved !== true || this.validate(v, [], t)) return []
+    const compose = (keys, book=false) => {
+      const parts = keys.filter(key=>v[key]?.trim()).map((key,i)=>{
+        const heading = t(...this.fields.find(field=>field[0]===key)[1])
+        return book ? (i+1) + '. ' + heading + '\n' + v[key] : heading + ' · ' + v[key]
+      })
+      return [[v.title,v.day].filter(Boolean).join(' · '), ...parts].join(book ? '\n\n' : '\n')
+    }
+    return [
+      [t('My story', 'Книга обо мне'), compose(['past','people','turn','insight','strengths','tension','joy','wishes','future','quality','principle','action'], true)],
+      [t('My constitution', 'Моя конституция'), compose(['principle','exception','boundary'])],
+      [t('My strategy on one page', 'Моя стратегия на одной странице'), compose(['quality','principle','exception','boundary','action','fallback','result','review'])]
+    ]
+  },
+  analyze(v, prior, t) {
+    const documents = this.documents(v, t)
+    if (documents.length) return documents
+    const draft = this.fields.filter(([key,,type])=>['line','date','text'].includes(type) && v[key]?.trim())
+      .map(([key,label])=>t(...label) + ' · ' + v[key])
+    return [[t('Draft for review', 'Черновик для проверки'), [
+      ...draft,
+      t('To prepare the three documents, open a new version, review the wording and confirm it.',
+        'Чтобы подготовить три документа, открой новую версию, проверь формулировки и подтверди их.')
+    ].join('\n')]]
+  }
+})
+}
 const prompts = [["Be my personal\nstrategist. Help me\ndecide who I want to be\nand set goals to match.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Read AGENTS.md,\n   all of START.md and\n   the fictional example\n   in examples/alex.md.\n\n2. Check your tools and\n   connections. Don't read\n   my private files yet.\n\n3. Suggest useful records\n   and how to share them.\n   Wait until I confirm\n   my self-description\n   and give permission\n   before reviewing them.\n\n4. Set up the assistant\n   to fit my needs within\n   this chat's limits.\n\n5. Agree with me on where\n   to save private notes.\n   Preserve old notes.\n   If memory is missing,\n   give me a handoff for\n   a new chat.\n\n6. Plan our sessions at\n   a pace that suits me.\n\n7. Verify the setup.\n   Tell me what works,\n   what's missing and how\n   to resume tomorrow.\n\nDo what you can yourself.\nIf you need my help,\nguide me step by step.\n\nStart our first session\nin English. Ask one\nquestion at a time and\nwait for my reply.", "Run a personal strategy\nsession with me using\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nRead START.md in full.\nTell me if you can't.\n\nBegin with a short chat\nin English. Ask one\nquestion at a time and\nwait for my reply.\nUse this chat only."], ["Стань моим личным\nстратегом. Помоги понять,\nкаким я хочу стать, и\nвыбрать цели в жизни.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Изучи AGENTS.md,\n   весь START.ru.md\n   и вымышленный пример\n   examples/alex.ru.md.\n\n2. Проверь доступные\n   инструменты и сервисы.\n   Личные файлы не читай.\n\n3. Подскажи, какие записи\n   помогут и как ими\n   поделиться. Изучай их\n   только после сверки\n   моего рассказа о себе\n   и с моего согласия.\n\n4. Настрой агента под мои\n   задачи с учетом того,\n   что позволяет чат.\n\n5. Согласуй со мной место\n   для личных итогов.\n   Не затирай мои записи.\n   Если нет памяти, дай\n   текст для переноса\n   в новый чат.\n\n6. Составь программу\n   встреч в моем темпе.\n\n7. Проверь настройку.\n   Расскажи, что работает,\n   чего не хватает и как\n   продолжить завтра.\n\nЧто можешь, сделай сам.\nЕсли нужна моя помощь,\nобъясни все по шагам.\n\nНачни первую встречу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.", "Проведи со мной\nличную стратсессию по\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nПрочитай START.ru.md\nцеликом. Если не можешь,\nскажи мне об этом.\n\nНачни короткую беседу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.\nТолько в этом чате."]];
 function launch(root, t, make, button, prompts) {
   root.replaceChildren(make('summary', t('Start with your AI assistant', 'Начать с AI-ассистентом')));
@@ -698,6 +860,75 @@ function launch(root, t, make, button, prompts) {
   actions.append(copy, status);
   root.append(actions);
   update();
+}
+function strategyMap(root, v, prior, t, make) {
+  if (v.approved !== true) return;
+  const previous = v.previous && prior.find(r =>
+    r.kind === 'strategy' && r.id === v.previous && r.values.approved === true);
+  const route = [
+    ['quality', t('Quality', 'Качество')],
+    ['principle', t('Principle', 'Принцип'), 'exception', t('Exception', 'Исключение')],
+    ['future', t('My future', 'Мое будущее')],
+    ['action', t('Action', 'Действие'), 'boundary', t('A price I refuse to pay', 'Какую цену я не хочу платить')],
+    ['result', t('How I will recognize progress', 'По чему я замечу результат')],
+    ['review', t('Review date', 'Дата проверки')]
+  ];
+  const map = make('section', undefined, 'strategy-map');
+  const title = t('Strategy map', 'Карта стратегии');
+  map.setAttribute('aria-label', title);
+  map.append(make('h3', title));
+  const path = make('div', undefined, 'map-route');
+  map.append(path);
+  const empty = t('Not set', 'Не указано');
+
+  function card(step, label, preview) {
+    const item = make('details');
+    item.dataset.step = step;
+    item.open = step === 'quality';
+    const summary = make('summary');
+    const number = make('span', String(path.childElementCount + 1), 'map-number');
+    const excerpt = make('span', preview, 'map-preview');
+    excerpt.setAttribute('aria-hidden', 'true');
+    summary.append(number, make('span', label, 'map-label'), excerpt);
+    item.append(summary);
+    path.append(item);
+    return item;
+  }
+
+  const changes = [];
+  for (const [key, label, extra, caption] of route) {
+    const item = card(key, label, v[key] || empty);
+    for (const [field, heading] of [[key, label], [extra, caption]]) {
+      if (!field) continue;
+      if (previous && previous.values[field] !== v[field]) changes.push([field, heading]);
+      if (field === extra && !v[field]) continue;
+      if (field === extra) item.append(make('strong', heading));
+      const value = make(field === 'review' && v[field] ? 'time' : 'div', v[field] || empty, 'map-value');
+      value.dataset.field = field;
+      item.append(value);
+    }
+  }
+  if (previous) {
+    const same = t('All map entries are unchanged.', 'Все пункты карты без изменений.');
+    const item = card('changes', t('What changed', 'Что изменилось'),
+      changes.length ? changes.map(([, label]) => label).join(' · ') : same);
+    if (!changes.length) item.append(make('div', same, 'map-value'));
+    for (const [field, label] of changes) {
+      const change = make('div', undefined, 'map-change');
+      change.dataset.field = field;
+      change.append(make('strong', label));
+      for (const [caption, text, cls] of [
+        [t('Before', 'Было'), previous.values[field], 'map-before'],
+        [t('Now', 'Стало'), v[field], 'map-after']
+      ]) {
+        const pair = make('dl');
+        pair.append(make('dt', caption), make('dd', text || empty, cls));
+        change.append(pair);
+      }
+      item.append(change);
+    }
+  }
+  root.append(map);
 }
 // Local-only, append-only snapshots. No account, storage API, or remote resources.
 let language = /^ru/i.test(navigator.language) ? 'ru' : 'en';
@@ -815,6 +1046,7 @@ function render(draft=null) {
   set('footer', t('Personal Strategist · Keep files private. This workbook runs offline. Bring a reviewed excerpt to your chat if you choose.','Personal Strategist · Тетрадь работает без сети. Храни файл у себя. В чат можно передать выбранный фрагмент после проверки.'));
   launch($('launch'),t,make,button,t(...prompts));
   menu(); message('');
+  clearSheet();
   $('form').replaceChildren(); $('tools').replaceChildren(); $('output').replaceChildren();
   $('form').hidden=!!current;
   set('kicker',current?current.day+' / '+t(...active.label):t('New entry','Новая запись')+' / '+String(chapters.indexOf(active)+1).padStart(2,'0'));
@@ -831,7 +1063,8 @@ function buildForm(draft) {
     cap.htmlFor='field-'+key;
     let items=Array.isArray(type)?type:null;
     if(typeof type==='string' && type.startsWith('ref:')){
-      items=records.filter(r=>r.kind===type.slice(4)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
+      items=records.filter(r=>r.kind===type.slice(4)
+        && (r.kind!=='strategy'||r.values.approved) && (r.kind!=='episode'||r.values.review)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
     }
     const el=make(items?'select':type==='text'?'textarea':'input');
     if(items) {
@@ -860,6 +1093,7 @@ function buildForm(draft) {
 }
 function show(r) {
   const root=$('output'), earlier=records.slice(0,records.indexOf(r));
+  if(active.documents && r.values.approved) strategyMap(root,r.values,earlier,t,make);
   const sections=active.analyze(r.values,earlier,t);
   const lines=['# '+r.title, r.day+' · '+t(...active.label)];
   for(const [heading,body] of sections){
@@ -881,12 +1115,33 @@ function show(r) {
   root.append(details);
   const actions=$('tools');
   const next={...r.values,day:today()};
+  if(active.id==='strategy' && r.values.approved) next.previous=r.id;
   for(const [key,,type] of active.fields) if(type==='check') next[key]=false;
   actions.append(
     button(t('New version','Новая версия'),()=>select(active,null,next),'primary'),
     button(t('Save result as text','Результат в TXT'),()=>download('result-'+r.id+'.txt',new Blob([lines.join('\n\n')],{type:'text/plain;charset=UTF-8'}))),
     button(t('Print / PDF','Печать / PDF'),()=>window.print()),
     button(t('New entry','Новая запись'),()=>select(active)));
+  if(active.documents && r.values.approved) {
+    const docs=active.documents(r.values,t);
+    const files=['book','principles','strategy'];
+    const group=make('div',undefined,'actions documents');
+    for(const [i,[name,body]] of docs.entries()){
+      const text=[name,body].join('\n\n');
+      group.append(button(name+' · TXT',()=>download(files[i]+'-'+r.id+'.txt',
+        new Blob([text],{type:'text/plain;charset=UTF-8'}))));
+    }
+    group.append(button(t('Print strategy sheet','Распечатать лист стратегии'),()=>{
+      clearSheet();
+      const sheet=make('article');
+      sheet.id='sheet';
+      sheet.append(make('small','Personal Strategist · '+r.day),make('h1',docs[2][0]),make('p',docs[2][1]));
+      document.body.classList.add('sheet-only');
+      document.body.append(sheet);
+      window.print();
+    }));
+    actions.prepend(group);
+  }
   if(active.actions) active.actions(actions,r,earlier,t,button,download);
 }
 $('form').oninput=()=>{dirty=true; message('');};
@@ -929,6 +1184,11 @@ $('lang').onclick=()=>{
   const draft=current?null:valuesOf($('form'));
   language=t('ru','en'); render(draft);
 };
+function clearSheet(){
+  document.body.classList.remove('sheet-only');
+  $('sheet')?.remove();
+}
+window.addEventListener('afterprint',clearSheet);
 window.addEventListener('beforeunload',event=>{
   if(changed || dirty){event.preventDefault();event.returnValue='';}
 });

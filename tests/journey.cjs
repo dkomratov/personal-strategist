@@ -34,4 +34,24 @@ module.exports = [
       assert.ok(text.includes(locale.startsWith('ru')?'не хватает 1,5 ч':'short by 1.5 h'))
       assert.ok(text.includes('One rehearsal and one recording.'))
     }],
+  [6, {title:'A place for singing',quality:'I want to be dependable.',principle:'I protect one morning for choir.',
+    exception:'I can miss it for urgent care.',boundary:'I will not give up sleep.',
+    action:'On Tuesday I will join one morning rehearsal.',fallback:'If the bus is late I will warm up at home.',
+    result:'I can sing and still focus at work.',review:'2026-04-16',past:'I missed rehearsals after late shifts.',
+    people:'I learned to listen beside other singers.',turn:'I returned when the schedule changed.',
+    insight:'I need a rhythm I can keep.',
+    strengths:'I make time for short practices.',tension:'I want both quiet mornings and company.',
+    joy:'I love the first chord.',wishes:'I want to sing with others.',
+    future:'I sing before work and have dinner at home.',approved:true},
+    async ({assert,page,locale})=>{
+      const text=await page.locator('#output').innerText()
+      const titles=locale.startsWith('ru')?['Книга обо мне','Моя конституция','Моя стратегия на одной странице']
+        :['My story','My constitution','My strategy on one page']
+      assert.equal(await page.locator('#title').innerText(),'A place for singing')
+      for(const line of [...titles,'I need a rhythm I can keep.','I love the first chord.','I can miss it for urgent care.',
+        'On Tuesday I will join one morning rehearsal.','I can sing and still focus at work.','2026-04-16']) {
+        assert.ok(text.includes(line),line)
+      }
+      assert.doesNotMatch(text,/Music no longer mattered/)
+    }],
 ]

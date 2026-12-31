@@ -114,6 +114,7 @@ function render(draft=null) {
   set('footer', t('Personal Strategist · Keep files private. This workbook runs offline. Bring a reviewed excerpt to your chat if you choose.','Personal Strategist · Тетрадь работает без сети. Храни файл у себя. В чат можно передать выбранный фрагмент после проверки.'));
   launch($('launch'),t,make,button,t(...prompts));
   menu(); message('');
+  clearSheet();
   $('form').replaceChildren(); $('tools').replaceChildren(); $('output').replaceChildren();
   $('form').hidden=!!current;
   set('kicker',current?current.day+' / '+t(...active.label):t('New entry','Новая запись')+' / '+String(chapters.indexOf(active)+1).padStart(2,'0'));
@@ -130,7 +131,8 @@ function buildForm(draft) {
     cap.htmlFor='field-'+key;
     let items=Array.isArray(type)?type:null;
     if(typeof type==='string' && type.startsWith('ref:')){
-      items=records.filter(r=>r.kind===type.slice(4)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
+      items=records.filter(r=>r.kind===type.slice(4)
+        && (r.kind!=='strategy'||r.values.approved) && (r.kind!=='episode'||r.values.review)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
     }
     const el=make(items?'select':type==='text'?'textarea':'input');
     if(items) {
@@ -159,6 +161,7 @@ function buildForm(draft) {
 }
 function show(r) {
   const root=$('output'), earlier=records.slice(0,records.indexOf(r));
+  if(active.documents && r.values.approved) strategyMap(root,r.values,earlier,t,make);
   const sections=active.analyze(r.values,earlier,t);
   const lines=['# '+r.title, r.day+' · '+t(...active.label)];
   for(const [heading,body] of sections){
@@ -180,12 +183,33 @@ function show(r) {
   root.append(details);
   const actions=$('tools');
   const next={...r.values,day:today()};
+  if(active.id==='strategy' && r.values.approved) next.previous=r.id;
   for(const [key,,type] of active.fields) if(type==='check') next[key]=false;
   actions.append(
     button(t('New version','Новая версия'),()=>select(active,null,next),'primary'),
     button(t('Save result as text','Результат в TXT'),()=>download('result-'+r.id+'.txt',new Blob([lines.join('\n\n')],{type:'text/plain;charset=UTF-8'}))),
     button(t('Print / PDF','Печать / PDF'),()=>window.print()),
     button(t('New entry','Новая запись'),()=>select(active)));
+  if(active.documents && r.values.approved) {
+    const docs=active.documents(r.values,t);
+    const files=['book','principles','strategy'];
+    const group=make('div',undefined,'actions documents');
+    for(const [i,[name,body]] of docs.entries()){
+      const text=[name,body].join('\n\n');
+      group.append(button(name+' · TXT',()=>download(files[i]+'-'+r.id+'.txt',
+        new Blob([text],{type:'text/plain;charset=UTF-8'}))));
+    }
+    group.append(button(t('Print strategy sheet','Распечатать лист стратегии'),()=>{
+      clearSheet();
+      const sheet=make('article');
+      sheet.id='sheet';
+      sheet.append(make('small','Personal Strategist · '+r.day),make('h1',docs[2][0]),make('p',docs[2][1]));
+      document.body.classList.add('sheet-only');
+      document.body.append(sheet);
+      window.print();
+    }));
+    actions.prepend(group);
+  }
   if(active.actions) active.actions(actions,r,earlier,t,button,download);
 }
 $('form').oninput=()=>{dirty=true; message('');};
@@ -228,6 +252,11 @@ $('lang').onclick=()=>{
   const draft=current?null:valuesOf($('form'));
   language=t('ru','en'); render(draft);
 };
+function clearSheet(){
+  document.body.classList.remove('sheet-only');
+  $('sheet')?.remove();
+}
+window.addEventListener('afterprint',clearSheet);
 window.addEventListener('beforeunload',event=>{
   if(changed || dirty){event.preventDefault();event.returnValue='';}
 });

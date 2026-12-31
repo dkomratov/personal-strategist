@@ -212,3 +212,13 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 #output meter::-webkit-meter-bar { background:#ebe4d5; border:none; }
 #output meter::-webkit-meter-optimum-value { background:var(--teal); }
 #output meter::-webkit-meter-suboptimum-value { background:#b4551e; }
+
+.documents { width:100%; padding-bottom:1rem; border-bottom:1px solid var(--line); }
+.documents button { background:var(--navy); color:white; }
+#sheet { display:none; }
+@media print {
+  body.sheet-only > :not(#sheet) { display:none !important; }
+  #sheet { display:block; border-top:3pt solid var(--navy); padding:6mm 2mm; }
+  #sheet h1 { margin:6mm 0; font-size:22pt; color:var(--navy); }
+  #sheet p { white-space:pre-wrap; font:11pt/1.35 var(--serif); }
+}

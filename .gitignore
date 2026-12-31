@@ -17,3 +17,6 @@ workspace/
 strategy-*.json
 result-r*.txt
 strategy-r*.md
+book-r*.txt
+principles-r*.txt
+strategy-r*.txt
