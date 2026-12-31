@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
-<title>Personal Strategist · 0.2.0</title>
+<title>Personal Strategist · 0.3.0</title>
 <style>
 :root {
   color-scheme: light;
@@ -181,7 +181,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 }
 
 @media print {
-  .mast, .notice, .side, .paper > :not(#output), footer, noscript, button { display: none !important; }
+  .mast, .notice, .side, .paper > :not(#output,#kicker,#title), footer, noscript, button { display: none !important; }
   .layout { display: block; }
   body, .layout, .paper, #output:not(:empty) {
     width: auto;
@@ -199,6 +199,22 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
   #output h3 { font-size: 13pt; margin: 1em 0 .25em; }
   #output p { orphans: 3; widows: 3; }
 }
+
+#launch {
+  background:var(--paper);
+  color:var(--navy);
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  margin: 0 auto 1.25rem;
+}
+#launch summary { cursor:pointer; font-weight:650; }
+#launch label { margin: .7rem 0; display:block; }
+#launch select, #launch textarea { display:block; width:100%; max-width:100%; padding:.55rem; }
+#launch textarea { height:14rem; resize:vertical; margin:1rem 0; }
+@media print { #launch, #output details { display:none; } }
+
+.launch-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:0 1rem; }
+.launch-options .field { margin:1rem 0 0; }
 </style>
 </head>
 <body>
@@ -210,7 +226,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 <path d="M1 30L19 20L26 25L35 21L47 30Z" fill="#082f45"/>
 <path d="M14 32Q22 30 23 27T31 24" stroke="#ffe69b" fill="none" stroke-width="2"/>
 </svg>
-<span>Personal Strategist</span><small>v0.2.0</small>
+<span>Personal Strategist</span><small>v0.3.0</small>
 </div>
 <div class="actions">
 <button id="load" type="button"></button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -219,6 +235,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 </div>
 </header>
 <div class="notice" id="privacy"></div>
+<details id="launch"></details>
 <main class="layout">
 <aside class="side">
 <h2 id="steps"></h2><nav id="chapters"></nav>
@@ -354,6 +371,159 @@ register({
   }
 })
 }
+{
+register({
+  id: 'episode',
+  label: ['Life history', 'Исследователь'],
+  hint: [
+    'Recall one turning point or summarize one excerpt you chose. Use the same theme to compare two periods. Leave the last box unchecked to skip analysis.',
+    'Вспомни один поворотный момент или перескажи выбранный фрагмент. Для сравнения двух периодов назови тему одинаково. Чтобы пропустить разбор, оставь последнюю галочку пустой.'
+  ],
+  fields: [
+    ['period', ['When was it? Year, YYYY-MM or YYYY-MM-DD', 'Когда это было? Год, ГГГГ-ММ или ГГГГ-ММ-ДД'], 'line', false],
+    ['source', ['Source', 'Источник'], [
+      ['interview', 'My recollection', 'Мое воспоминание'],
+      ['journal', 'Selected journal entry', 'Выбранная запись дневника'],
+      ['calendar', 'Calendar plan only', 'Только план из календаря'],
+      ['goal', 'Old goal only', 'Только прежняя цель']
+    ], false],
+    ['theme', ['Theme in my words', 'Тема моими словами'], 'line', false],
+    ['event', ['Circumstances and choice or plan', 'Обстоятельства и мой выбор или план'], 'text', false],
+    ['result', ['Known consequences, if documented or recalled', 'Известные последствия по записи или по памяти'], 'text', false],
+    ['coverage', ['What does the source cover or leave out?', 'Что охватывает источник и чего в нем нет?'], 'line', false],
+    ['exception', ['Reversal, exception or disagreement', 'Поворот, исключение или расхождение'], 'line', false],
+    ['link', ['Compare with one episode', 'Сопоставить с одним эпизодом'], 'ref:episode', false],
+    ['review', ['Review only this entry and the episode I selected, if any', 'Разобрать только эту запись и выбранный мной эпизод, если он указан'], 'check', false]
+  ],
+  validate(v, prior, t) {
+    if (!v.review) return ''
+    if (!v.period || !v.source || !v.event?.trim()) {
+      return t('For a review, enter a period, a source and one choice or plan.',
+        'Для разбора укажи период, источник и один выбор или план.')
+    }
+    const date = v.period.length === 4 ? v.period + '-01-01' : v.period.length === 7 ? v.period + '-01' : v.period
+    if (!/^[1-9]\d{3}(-\d\d(-\d\d)?)?$/.test(v.period) || !Number.isFinite(Date.parse(date)) ||
+        new Date(date).toISOString().slice(0, 10) !== date) {
+      return t('Use a year, month or date such as 2021, 2021-04 or 2021-04-16.',
+        'Укажи год, месяц или дату, например 2021, 2021-04 или 2021-04-16.')
+    }
+    if ((v.source === 'calendar' || v.source === 'goal') && v.result?.trim()) {
+      return t('A plan alone cannot establish a result. Leave consequences blank or choose a recollection or journal entry that describes them.',
+        'По одному плану нельзя установить итог. Оставь последствия пустыми или выбери воспоминание либо дневник, где они описаны.')
+    }
+    if (v.link && !prior.some(r => r.kind === 'episode' && r.id === v.link && r.values.review)) {
+      return t('Choose an episode approved for review or leave the comparison empty.',
+        'Выбери эпизод, для которого разрешен разбор, или оставь сравнение пустым.')
+    }
+    return ''
+  },
+  analyze(v, prior, t) {
+    if (!v.review) return [[t('No analysis', 'Без разбора'), t('No comparison or interpretation requested.', 'Сопоставление и выводы пропущены.')]]
+    const other = v.link && prior.find(r => r.kind === 'episode' && r.id === v.link && r.values.review)?.values
+    const rows = other ? [other, v].sort((a,b) => a.period.localeCompare(b.period)) : [v]
+    const planned = x => x.source === 'calendar' || x.source === 'goal'
+    const sources = {
+      interview: t('Recollection', 'Воспоминание'), journal: t('Journal', 'Дневник'),
+      calendar: t('Calendar', 'Календарь'), goal: t('Old goal', 'Прежняя цель')
+    }
+    const sections = rows.map(x => [
+      [x.period, sources[x.source], x.title].join(' · '),
+      [
+        x.theme && t('Theme · ', 'Тема · ') + x.theme,
+        (planned(x) ? t('Plan · ', 'План · ') : t('Account · ', 'Рассказ · ')) + x.event,
+        planned(x)
+          ? t('Whether it happened, the outcome and what happened during gaps are unknown.',
+              'Неизвестно, состоялось ли событие, чем оно закончилось и что происходило в дни без записей.')
+          : t('Consequences · ', 'Последствия · ') + (x.result || t('unknown', 'неизвестны')),
+        t('Coverage · ', 'Охват · ') + (x.coverage || t('unspecified', 'не указан')),
+        x.exception && t('Exception or correction · ', 'Исключение или поправка · ') + x.exception
+      ].filter(Boolean).join('\n')
+    ])
+    const theme = s => (s || '').trim().replace(/\s+/g, ' ').toLowerCase()
+    const overlap = other && (v.period.startsWith(other.period) || other.period.startsWith(v.period))
+    const shared = other && !overlap && theme(v.theme) && theme(v.theme) === theme(other.theme)
+    const comparison = !other
+      ? t('One entry cannot establish a pattern.', 'Одна запись не доказывает закономерность.')
+      : overlap
+        ? t('The periods overlap. We cannot show a repeat across periods.', 'Периоды пересекаются. Повтор в разные периоды пока не виден.')
+        : shared
+          ? t('You named the same theme in two periods. It may reflect similar circumstances or which examples you chose. The cause is open.',
+              'В двух периодах указана одна тема. Возможно, обстоятельства были похожи или дело в выборе примеров. Причина пока неясна.')
+          : t('These entries cover different periods. No shared theme was specified.', 'Записи относятся к разным периодам. Общая тема не указана.')
+    const question = rows.some(planned)
+      ? t('What do you remember about how the plan actually unfolded?', 'Что ты помнишь о том, как все сложилось на деле?')
+      : rows.some(x => x.exception)
+        ? t('How does the exception change your account?', 'Как исключение меняет твое объяснение?')
+        : shared
+          ? t('When did a similar situation turn out differently?', 'Когда похожая ситуация закончилась иначе?')
+          : t('Which moment from another period would help you check this?', 'Какой случай из другого периода поможет это проверить?')
+    sections.push([t('What the entries show', 'Что видно по записям'), comparison],
+      [t('Open question', 'Открытый вопрос'), question])
+    return sections
+  }
+})
+}
+const prompts = [["Be my personal\nstrategist. Help me\ndecide who I want to be\nand set goals to match.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Read AGENTS.md,\n   all of START.md and\n   the fictional example\n   in examples/alex.md.\n\n2. Check your tools and\n   connections. Don't read\n   my private files yet.\n\n3. Suggest useful records\n   and how to share them.\n   Wait until I confirm\n   my self-description\n   and give permission\n   before reviewing them.\n\n4. Set up the assistant\n   to fit my needs within\n   this chat's limits.\n\n5. Agree with me on where\n   to save private notes.\n   Preserve old notes.\n   If memory is missing,\n   give me a handoff for\n   a new chat.\n\n6. Plan our sessions at\n   a pace that suits me.\n\n7. Verify the setup.\n   Tell me what works,\n   what's missing and how\n   to resume tomorrow.\n\nDo what you can yourself.\nIf you need my help,\nguide me step by step.\n\nStart our first session\nin English. Ask one\nquestion at a time and\nwait for my reply.", "Run a personal strategy\nsession with me using\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nRead START.md in full.\nTell me if you can't.\n\nBegin with a short chat\nin English. Ask one\nquestion at a time and\nwait for my reply.\nUse this chat only."], ["Стань моим личным\nстратегом. Помоги понять,\nкаким я хочу стать, и\nвыбрать цели в жизни.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Изучи AGENTS.md,\n   весь START.ru.md\n   и вымышленный пример\n   examples/alex.ru.md.\n\n2. Проверь доступные\n   инструменты и сервисы.\n   Личные файлы не читай.\n\n3. Подскажи, какие записи\n   помогут и как ими\n   поделиться. Изучай их\n   только после сверки\n   моего рассказа о себе\n   и с моего согласия.\n\n4. Настрой агента под мои\n   задачи с учетом того,\n   что позволяет чат.\n\n5. Согласуй со мной место\n   для личных итогов.\n   Не затирай мои записи.\n   Если нет памяти, дай\n   текст для переноса\n   в новый чат.\n\n6. Составь программу\n   встреч в моем темпе.\n\n7. Проверь настройку.\n   Расскажи, что работает,\n   чего не хватает и как\n   продолжить завтра.\n\nЧто можешь, сделай сам.\nЕсли нужна моя помощь,\nобъясни все по шагам.\n\nНачни первую встречу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.", "Проведи со мной\nличную стратсессию по\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nПрочитай START.ru.md\nцеликом. Если не можешь,\nскажи мне об этом.\n\nНачни короткую беседу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.\nТолько в этом чате."]];
+function launch(root, t, make, button, prompts) {
+  root.replaceChildren(make('summary', t('Start with your AI assistant', 'Начать с AI-ассистентом')));
+  const options = make('div', undefined, 'launch-options');
+  function field(container, id, title, control) {
+    const box = make('div', undefined, 'field');
+    const label = make('label', title);
+    label.htmlFor = control.id = 'launch-' + id;
+    box.append(label, control);
+    container.append(box);
+    return control;
+  }
+  function choice(id, title, items) {
+    const select = field(options, id, title, make('select'));
+    for (const [value, text] of items) select.append(new Option(text, value));
+    select.addEventListener('change', update);
+    return select;
+  }
+  const host = choice('host', t('Where will you start?', 'Где начнем?'), [
+    ['chat', t('Regular chat', 'Обычный чат')], ['project', t('Project with files', 'Проект с файлами')],
+    ['local', t('Local agent', 'Локальный агент')]
+  ]);
+  const mode = choice('mode', t('Session', 'Формат встречи'), [
+    ['full', t('Full setup for several sessions', 'Полная настройка для серии встреч')],
+    ['quick', t('Quick start · 10–15 min', 'Быстрый старт · 10–15 минут')]
+  ]);
+  const hint = make('p'), status = make('span');
+  hint.id = 'launch-hint';
+  status.id = 'launch-status';
+  status.setAttribute('role', 'status');
+  root.append(options, hint);
+  const text = field(root, 'text', t('Message to paste', 'Сообщение для ассистента'), make('textarea'));
+  text.readOnly = true;
+  text.rows = 8;
+  function update() {
+    hint.textContent = {
+      chat: t('Paste the message into a private chat. If the link fails, attach START.md or paste it in full.', 'Вставь сообщение в личный чат. Если ссылка не откроется, приложи START.ru.md или вставь его целиком.'),
+      project: t('Add START.md to a private project. Paste the message into a new chat there.', 'Добавь START.ru.md в личный проект. Открой в нем новый чат и вставь сообщение.'),
+      local: t('Open your agent in a separate folder. Point it to START.md and paste the message.', 'Открой агента в отдельной папке. Укажи путь к START.ru.md и вставь сообщение.')
+    }[host.value];
+    text.value = prompts[mode.value === 'quick' ? 1 : 0];
+    status.textContent = '';
+  }
+  const actions = make('div', undefined, 'actions');
+  const copy = button(t('Copy message', 'Скопировать сообщение'), async () => {
+    const request = text.value;
+    try {
+      await navigator.clipboard.writeText(request);
+      if (request === text.value) status.textContent = t('Copied.', 'Скопировано.');
+    } catch {
+      if (request !== text.value || !root.contains(text)) return;
+      text.focus();
+      text.select();
+      status.textContent = t('Copy the selected text manually.', 'Скопируй выделенный текст вручную.');
+    }
+  }, 'primary');
+  copy.id = 'launch-copy';
+  actions.append(copy, status);
+  root.append(actions);
+  update();
+}
 // Local-only, append-only snapshots. No account, storage API, or remote resources.
 let language = /^ru/i.test(navigator.language) ? 'ru' : 'en';
 const t = (en, ru) => language === 'ru' ? ru : en;
@@ -468,6 +638,7 @@ function render(draft=null) {
   set('export', t('Save JSON','Сохранить JSON'));
   set('privacy', t('Offline workbook · Notes stay in this tab until you save a private JSON file. No automatic saving.','Личная тетрадь · Записи живут в этой вкладке. Перед закрытием сохрани JSON в личную папку. Автосохранения нет.'));
   set('footer', t('Personal Strategist · Keep files private. This workbook runs offline. Bring a reviewed excerpt to your chat if you choose.','Personal Strategist · Тетрадь работает без сети. Храни файл у себя. В чат можно передать выбранный фрагмент после проверки.'));
+  launch($('launch'),t,make,button,t(...prompts));
   menu(); message('');
   $('form').replaceChildren(); $('tools').replaceChildren(); $('output').replaceChildren();
   $('form').hidden=!!current;
@@ -485,7 +656,7 @@ function buildForm(draft) {
     cap.htmlFor='field-'+key;
     let items=Array.isArray(type)?type:null;
     if(typeof type==='string' && type.startsWith('ref:')){
-      items=records.filter(r=>r.kind===type.slice(4)).map(r=>[r.id,r.day+' · '+r.title,r.day+' · '+r.title]);
+      items=records.filter(r=>r.kind===type.slice(4)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
     }
     const el=make(items?'select':type==='text'?'textarea':'input');
     if(items) {
@@ -533,8 +704,10 @@ function show(r) {
   }
   root.append(details);
   const actions=$('tools');
+  const next={...r.values,day:today()};
+  for(const [key,,type] of active.fields) if(type==='check') next[key]=false;
   actions.append(
-    button(t('New version','Новая версия'),()=>select(active,null,{...r.values,day:today()}),'primary'),
+    button(t('New version','Новая версия'),()=>select(active,null,next),'primary'),
     button(t('Save result as text','Результат в TXT'),()=>download('result-'+r.id+'.txt',new Blob([lines.join('\n\n')],{type:'text/plain;charset=UTF-8'}))),
     button(t('Print / PDF','Печать / PDF'),()=>window.print()),
     button(t('New entry','Новая запись'),()=>select(active)));

@@ -28,12 +28,15 @@ skills/strategy-session/references/protocol.ru.md
 skills/strategy-session/references/workbook.md
 skills/strategy-session/references/workbook.ru.md
 studio/chapters/02.js
+studio/chapters/03.js
+studio/launch.js
 studio/page.html
 studio/runtime.js
 studio/style.css
 tests/browser.cjs
 tests/journey.cjs
 tests/modes/02.cjs
+tests/modes/03.cjs
 tests/run.cjs
 tests/test_distribution.py
 tests/test_setup.py

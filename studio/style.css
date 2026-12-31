@@ -173,7 +173,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 }
 
 @media print {
-  .mast, .notice, .side, .paper > :not(#output), footer, noscript, button { display: none !important; }
+  .mast, .notice, .side, .paper > :not(#output,#kicker,#title), footer, noscript, button { display: none !important; }
   .layout { display: block; }
   body, .layout, .paper, #output:not(:empty) {
     width: auto;
@@ -191,3 +191,19 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
   #output h3 { font-size: 13pt; margin: 1em 0 .25em; }
   #output p { orphans: 3; widows: 3; }
 }
+
+#launch {
+  background:var(--paper);
+  color:var(--navy);
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  margin: 0 auto 1.25rem;
+}
+#launch summary { cursor:pointer; font-weight:650; }
+#launch label { margin: .7rem 0; display:block; }
+#launch select, #launch textarea { display:block; width:100%; max-width:100%; padding:.55rem; }
+#launch textarea { height:14rem; resize:vertical; margin:1rem 0; }
+@media print { #launch, #output details { display:none; } }
+
+.launch-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:0 1rem; }
+.launch-options .field { margin:1rem 0 0; }

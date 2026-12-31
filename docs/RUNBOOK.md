@@ -48,3 +48,16 @@ node tests/browser.cjs
 ```
 
 After editing the workbook sources run `python3 tools/studio.py`. After editing the six references, run `python3 tools/build.py` before the checks. Verify the tagged tree against [distribution.txt](../distribution.txt), inspect the actual diff and each external link, then retest the plain-text files using a clean chat. Use a new release for fixes. Never silently change a published tag.
+
+## Which route works here? · Что доступно в моей среде
+
+| Environment / Среда | Start / Начало | Verified scope / Граница проверки |
+| --- | --- | --- |
+| Phone chat / Чат на телефоне | Paste the short prompt. If needed, paste the full START text. / Вставь короткий промпт, при необходимости весь текст START. | Prompt layout tested at 360 px. Link access depends on the host. / Проверена ширина, доступ к ссылкам зависит от чата. |
+| Project with files / Проект с файлами | Add one START file as instructions, use a private chat. / Дай проекту одну инструкцию START и открой закрытый чат. | The two files are tested locally. Ask the assistant to identify the last section before relying on its reading. / Сборка проверена. Попроси назвать последний раздел, чтобы проверить чтение. |
+| Local agent / Локальный агент | Follow the setup procedure above after choosing a new private folder. / Согласуй новую личную папку и следуй процедуре выше. | Creation and check tested on Linux with synthetic files. / Создание и проверка испытаны на Linux с вымышленными данными. |
+| Offline workbook / Тетрадь | Open STUDIO.html locally in a browser. / Открой STUDIO.html локально в браузере. | Chromium, RU and EN, JSON round trip. / Chromium, оба языка, перенос через JSON. |
+
+A successful file test does not verify cross-chat memory, account permissions or a calendar connection. Only use an existing host integration after scope and consent are clear. If unavailable, the participant can supply a redacted excerpt. Never ask for credentials.
+
+Проверка файла не подтверждает память между чатами и доступ к аккаунтам. Для подключения используй только доступный в среде штатный способ после согласования цели и границ. При отсутствии подключения хватит обезличенного отрывка. Не запрашивай пароли и ключи.

@@ -112,6 +112,7 @@ function render(draft=null) {
   set('export', t('Save JSON','Сохранить JSON'));
   set('privacy', t('Offline workbook · Notes stay in this tab until you save a private JSON file. No automatic saving.','Личная тетрадь · Записи живут в этой вкладке. Перед закрытием сохрани JSON в личную папку. Автосохранения нет.'));
   set('footer', t('Personal Strategist · Keep files private. This workbook runs offline. Bring a reviewed excerpt to your chat if you choose.','Personal Strategist · Тетрадь работает без сети. Храни файл у себя. В чат можно передать выбранный фрагмент после проверки.'));
+  launch($('launch'),t,make,button,t(...prompts));
   menu(); message('');
   $('form').replaceChildren(); $('tools').replaceChildren(); $('output').replaceChildren();
   $('form').hidden=!!current;
@@ -129,7 +130,7 @@ function buildForm(draft) {
     cap.htmlFor='field-'+key;
     let items=Array.isArray(type)?type:null;
     if(typeof type==='string' && type.startsWith('ref:')){
-      items=records.filter(r=>r.kind===type.slice(4)).map(r=>[r.id,r.day+' · '+r.title,r.day+' · '+r.title]);
+      items=records.filter(r=>r.kind===type.slice(4)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
     }
     const el=make(items?'select':type==='text'?'textarea':'input');
     if(items) {
@@ -177,8 +178,10 @@ function show(r) {
   }
   root.append(details);
   const actions=$('tools');
+  const next={...r.values,day:today()};
+  for(const [key,,type] of active.fields) if(type==='check') next[key]=false;
   actions.append(
-    button(t('New version','Новая версия'),()=>select(active,null,{...r.values,day:today()}),'primary'),
+    button(t('New version','Новая версия'),()=>select(active,null,next),'primary'),
     button(t('Save result as text','Результат в TXT'),()=>download('result-'+r.id+'.txt',new Blob([lines.join('\n\n')],{type:'text/plain;charset=UTF-8'}))),
     button(t('Print / PDF','Печать / PDF'),()=>window.print()),
     button(t('New entry','Новая запись'),()=>select(active)));

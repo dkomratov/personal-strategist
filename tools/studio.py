@@ -1,5 +1,6 @@
 """Bundle the offline workbook. Only the explicitly numbered modules are used."""
 import argparse
+import json
 import re
 import sys
 from build import project_file, write_output
@@ -17,7 +18,14 @@ def bundle():
     code = []
     for index in range(2, int(version.split(".")[1]) + 1):
         code.append("{\n" + source(f"studio/chapters/{index:02}.js") + "\n}")
-    parts = {"VERSION": version, "STYLE": source("studio/style.css"),
+    prompts = []
+    for suffix in ("", ".ru"):
+        blocks = re.findall(r"^```text\n(.*?)\n```$", source(f"README{suffix}.md"), re.S | re.M)
+        if len(blocks) != 2:
+            raise ValueError("Expected a setup and a quick prompt for each language")
+        prompts.append(blocks)
+    parts = {"PROMPTS": json.dumps(prompts, ensure_ascii=False).replace("<", "\\u003c"),
+             "LAUNCH": source("studio/launch.js"), "VERSION": version, "STYLE": source("studio/style.css"),
              "CHAPTERS": "\n".join(code), "RUNTIME": source("studio/runtime.js")}
     page = source("studio/page.html")
     for key, content in parts.items():

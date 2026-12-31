@@ -1,12 +1,12 @@
-# Release status · 0.2.0
+# Release status · 0.3.0
 
 Обновлено: 2026-12-31
 
-[Release 0.2.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.2.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
+[Release 0.3.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.3.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
 
 ## Scope and validation
 
-Getting acquainted · Adapt the first conversation to your time, preferred style, tools and choice of how to resume.
+Life history · Trace turning points, check recurring themes against exceptions and keep sources separate from interpretation.
 
 Every version includes English and Russian standalone guides, the same portable skill and an optional offline workbook. See [the original design](decisions/0001-portability.md). Personal notes stay outside the distribution. Check [the version history](https://github.com/dkomratov/personal-strategist/releases) for earlier features.
 
@@ -14,7 +14,7 @@ The checks use fictional data. They cover generated files, local links, installa
 
 ## Сейчас
 
-Версия 0.2.0 · Знакомство. Подбери темп, стиль разговора и способ продолжить с учетом возможностей своего чата.
+Версия 0.3.0 · Исследователь. Собери поворотные моменты, проверь повторяющиеся темы и найди исключения.
 
 ## Сделано и проверено
 

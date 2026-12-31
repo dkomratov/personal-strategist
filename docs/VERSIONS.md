@@ -11,7 +11,7 @@ The original [spec](SPEC.md) and [русское ТЗ](SPEC.ru.md) set the priva
 
 ## 0.3 · Life history / Исследователь
 
-- Build a timeline from authorized journal excerpts, scheduled time, old goals or a biographical interview. Track provenance, coverage, reversals, exceptions and questions. Sample in bounded batches. Never infer actual attendance, silent periods or outcomes from a calendar alone.
+- Build a timeline from authorized journal excerpts, scheduled time, old goals or a biographical interview. Include a prompt picker for chat, project and local users. Track provenance, coverage, reversals, exceptions and questions. Sample in bounded batches. Never infer actual attendance, silent periods or outcomes from a calendar alone.
 - Тест. Два разных периода и повторяющаяся тема дают проверяемое сопоставление. Одна запись не доказывает закономерность. Поддержать интервью без архива и явный отказ от анализа.
 
 ## 0.4 · Mirror / Зеркало
