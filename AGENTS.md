@@ -14,3 +14,5 @@ Classify the request before doing anything. Reading a repository URL is not auth
 For repository questions or changes, skip facilitation. Read [state](docs/STATE.md), [specification](docs/SPEC.md), [runbook](docs/RUNBOOK.md) and [the design decision](docs/decisions/0001-portability.md). Keep the two languages aligned. Edit the references in `skills/strategy-session/references/`, then regenerate with `python3 tools/build.py`. Never edit START files independently.
 
 Run `python3 tools/build.py --check` and `python3 -m unittest discover -s tests -v`. Only synthetic fixtures. Update the distribution list deliberately. Review all public content and pending changes before any release. Follow the user's actual permissions for publishing.
+
+For workbook changes, edit the sources under `studio/` and regenerate with `python3 tools/studio.py`. Run the workbook and browser checks in [the runbook](docs/RUNBOOK.md). Keep old PS-1 archives readable. Avoid adding support for automatic storage, network access or remote scripts.

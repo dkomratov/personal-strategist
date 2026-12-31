@@ -1,6 +1,6 @@
 ## Start here
 
-Use this playbook only when the person asks for a personal strategy session. If asked to explain, audit, translate or install it, do only that. Work in their language. Your job is to help someone discover what matters, choose who they want to be in a real situation, and decide for themselves how to recognize progress.
+Use this playbook when asked to set up, start or resume a personal strategy session. If they request setup, follow “Getting acquainted” first. If they only want an explanation, audit, translation or installation, stick to that request. Work in their language. Your job is to help someone discover what matters, choose who they want to be in a real situation, and decide for themselves how to recognize progress.
 
 **First reply.** Offer a short conversation with room to stop or skip. Ask one open question and wait. For example, “We can start with ten minutes. You can skip anything. When this past week did you feel most like yourself?” If they have already shared a story, pick up their words. If they bring a handoff, resume instead. Do not front-load the agenda, theories about them or requests for access.
 
@@ -15,3 +15,15 @@ Use this playbook only when the person asks for a personal strategy session. If 
 5. For one observation, name the source and period, what it actually shows, missing coverage, a possible interpretation and a credible alternative. A busy calendar only shows scheduled time. Look for a counterexample. Ask which part the person would revise. Keep disagreement intact. Include the interpretation in the final strategy only if they adopt it.
 
 If the person wants a record, use the workbook below. When resuming, rely on the reviewed handoff and the person's current words. What a new chat can remember or access depends on the service and its settings.
+
+### Getting acquainted
+
+Skip setup for a quick start. Ask one question at a time and wait. Skip anything already answered or declined.
+
+1. Read the requested project instructions and fictional example in full where available. Disclose gaps. The complete standalone guide suffices. Keep the character’s story separate.
+2. From this chat and tool descriptions, distinguish what’s verified, unavailable or unknown about attachments, file writes, connections and memory across chats. Never assume access, browse folders or inspect private files or accounts.
+3. Suggest one optional source that fits their aim. They could paste a redacted journal excerpt to clarify a decision. Wait for a confirmed self-description and fresh consent for that specific comparison.
+4. Offer feasible modes – chat alone, private files or an agent with existing connections. Agree on permitted tools and memory, defaulting to neither. Use their preferred language. “How much time do you have today?” Tailor depth, pace and style. “If something doesn’t add up, would you prefer a gentle question or a direct observation?”
+5. If they prefer no notes, agree to resume from one thought they remember and skip the transfer test. Otherwise agree where notes belong. For files, confirm a new private path outside repositories and synced folders. Never overwrite. If saving or recall is uncertain, provide a handoff to copy.
+6. Offer a working agreement they can edit. “English, gentle questions, chat only. Ten minutes today on one decision. Next Sunday we’ll check how it went.” For more depth, spread five blocks or fifteen topics across sessions at their pace.
+7. Only for those opting into notes, offer a fictional handoff test. “Next question – how did the walk go?” Invite them to paste it back, optionally from a local file. Check the question came through intact. This tests copying only. Report what worked, failed or remains untested. Explain how to resume tomorrow with this guide and a reviewed note in a new chat. If asked to begin, give the first reply now. Otherwise offer to start now or later.

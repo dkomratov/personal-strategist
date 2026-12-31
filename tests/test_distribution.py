@@ -33,7 +33,7 @@ class DistributionTest(unittest.TestCase):
         for suffix, lang in LANGUAGES.items():
             with self.subTest(language=lang):
                 title, credit, body = read(f"START{suffix}.md").split("\n\n", 2)
-                self.assertEqual(title, "# Personal Strategist · 0.1.0")
+                self.assertEqual(title, "# Personal Strategist · " + read("VERSION").strip())
                 self.assertIn("dkomratov", credit)
                 self.assertIn("MIT", credit)
                 self.assertEqual(bool(CYRILLIC.search(credit)), lang == "ru")
@@ -147,7 +147,7 @@ class BuildTest(unittest.TestCase):
         (self.repo / "tools").mkdir(parents=True)
         (self.repo / REFS).mkdir(parents=True)
         inputs = [REFS / f"{part}{suffix}.md" for suffix in LANGUAGES for part in PARTS]
-        for path in ["tools/build.py", "LICENSE", *inputs]:
+        for path in ["tools/build.py", "VERSION", "LICENSE", *inputs]:
             shutil.copyfile(ROOT / path, self.repo / path)
 
     def build(self, *args, ok=True):

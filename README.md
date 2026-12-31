@@ -88,6 +88,24 @@ Use this chat only.
 
 **Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
 
+## What you can do · 0.2.0
+
+After the first message, name a chapter or describe your situation. Start anywhere. Try one of these questions.
+
+**Getting acquainted** · Adapt the first conversation to your time, preferred style, tools and choice of how to resume.
+
+> Tailor this to a ten-minute conversation on my phone.
+
+### A workbook for the time between conversations
+
+[Download STUDIO.html](https://github.com/dkomratov/personal-strategist/releases/latest/download/STUDIO.html) and open the file in a browser with JavaScript. If your phone only shows a preview, try a computer. The chat works with just the prompt above.
+
+1. Pick a chapter and enter what you want to keep. Select **Add to workbook** to see the result. **New version** preserves the original.
+2. Before closing, select **Save JSON** and verify the download. Next time, open the workbook and select **Open JSON**. Keep private files away from source code and shared folders.
+3. The workbook runs offline without AI. It organizes the words you supply. For a conversation, copy a reviewed excerpt into chat. The JSON contains every entry in plain text.
+
+[Version specifications](docs/VERSIONS.md) · [Releases and downloads](https://github.com/dkomratov/personal-strategist/releases)
+
 ## What a conversation feels like
 
 “Spend more time with the kids” has been on your list for years. Your assistant asks about a moment you hate missing. It turns out your child starts telling you the good stuff on the walk home from school, just as you reach the second traffic light. By dinner, all you get is “fine.”
@@ -149,6 +167,6 @@ You get an English `START.md` and a private place for your `HANDOFF.md`. The uti
 
 ## About this release
 
-Version 0.1.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
+Version 0.2.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
 
 [Product specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)

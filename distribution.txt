@@ -6,6 +6,8 @@ README.md
 README.ru.md
 START.md
 START.ru.md
+STUDIO.html
+VERSION
 assets/route.ru.svg
 assets/route.svg
 distribution.txt
@@ -13,6 +15,7 @@ docs/RUNBOOK.md
 docs/SPEC.md
 docs/SPEC.ru.md
 docs/STATE.md
+docs/VERSIONS.md
 docs/decisions/0001-portability.md
 examples/alex.md
 examples/alex.ru.md
@@ -24,7 +27,17 @@ skills/strategy-session/references/protocol.md
 skills/strategy-session/references/protocol.ru.md
 skills/strategy-session/references/workbook.md
 skills/strategy-session/references/workbook.ru.md
+studio/chapters/02.js
+studio/page.html
+studio/runtime.js
+studio/style.css
+tests/browser.cjs
+tests/journey.cjs
+tests/modes/02.cjs
+tests/run.cjs
 tests/test_distribution.py
 tests/test_setup.py
+tests/test_studio.py
 tools/build.py
 tools/setup.py
+tools/studio.py

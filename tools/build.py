@@ -2,13 +2,14 @@
 
 import argparse
 import sys
+import re
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCES = Path("skills/strategy-session/references")
-TITLE = "# Personal Strategist · 0.1.0"
+
 CREDITS = {
     "": "This work by dkomratov is available under the MIT License.",
     ".ru": "Автор dkomratov распространяет материал по лицензии MIT.",
@@ -28,7 +29,10 @@ def project_file(relative: Path) -> Path:
 
 
 def render(suffix: str, credit: str, license_text: str) -> bytes:
-    sections = [TITLE, credit]
+    version = project_file(Path("VERSION")).read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Invalid release version")
+    sections = [f"# Personal Strategist · {version}", credit]
     for name in ("protocol", "guide", "workbook"):
         source = project_file(REFERENCES / f"{name}{suffix}.md")
         body = source.read_text(encoding="utf-8").rstrip("\n")

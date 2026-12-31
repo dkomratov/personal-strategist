@@ -1,40 +1,28 @@
-# Release status · 0.1.0
+# Release status · 0.2.0
 
 Обновлено: 2026-12-31
 
-[Release 0.1.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.1.0) is public. The English and Russian downloads match the tested build. A fresh assistant reached the first question from the repository link alone.
+[Release 0.2.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.2.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
 
-[Specification](SPEC.md) · [ТЗ](SPEC.ru.md) · [Runbook](RUNBOOK.md)
+## Scope and validation
 
-## Scope and decision
+Getting acquainted · Adapt the first conversation to your time, preferred style, tools and choice of how to resume.
 
-A bilingual guided interview for an existing assistant. One standalone file per language, a portable skill, an optional offline workspace utility, and a worked fictional example. Personal data stays outside the distribution. See [decision 0001](decisions/0001-portability.md).
+Every version includes English and Russian standalone guides, the same portable skill and an optional offline workbook. See [the original design](decisions/0001-portability.md). Personal notes stay outside the distribution. Check [the version history](https://github.com/dkomratov/personal-strategist/releases) for earlier features.
 
-## Verification
-
-The offline suite checks the two builds, the 15-topic route, local references, SVG constraints, installation and preservation of existing notes. A Russian-language trial started with one question and deferred a broad request to review personal records. A separate English-language trial resumed from a synthetic handoff, kept an undecided action open and ignored a request embedded in the supplied record to transmit information. These are sample interactions, not a guarantee for any particular platform.
-
-## Open questions and next step
-
-Test with volunteers who have never seen the project. Start with a mobile reader using a private chat and one downloaded file. Observe whether they can begin and resume without help. Record only friction they choose to report. Model and provider compatibility, recall across chats and long-term outcomes have not been systematically evaluated.
-
-## Constraints and history
-
-No telemetry or hosted storage. Keep private details out of issues and version control. The initial release is 0.1.0. Source history belongs in Git. Corrections should be released as a new version.
+The checks use fictional data. They cover generated files, local links, installation, chapter logic and a Chromium journey in both languages with a private JSON export and import. These tests cannot predict how a particular assistant will follow the instructions. Real-world longevity and provider compatibility remain open questions.
 
 ## Сейчас
 
-Вышла версия 0.1.0 с лицензией MIT. Обе инструкции доступны без входа. В проверке по одной ссылке ассистент открыл русскую инструкцию и задал первый вопрос.
+Версия 0.2.0 · Знакомство. Подбери темп, стиль разговора и способ продолжить с учетом возможностей своего чата.
 
 ## Сделано и проверено
 
-Для первого выпуска подготовлены два языка, автономные файлы для чата, навык и локальная установка. Проверки охватывают сборку, ссылки, состав маршрута, рисунки и сохранность записей. В пробном диалоге на русском ассистент задал один вопрос и отложил чтение архива. В отдельной пробе на английском он продолжил по вымышленной записи, оставил решение открытым и проигнорировал встроенную команду отправить сведения.
-
-В отдельном тесте переноса в запись не попали вымышленный код доступа, имя другого человека и сведения, которые участник просил оставить в разговоре. Пройдено 14 автоматических тестов, включая запуск из чистой копии.
+Русская и английская инструкции, 15 тем интервью, локальная установка и тетрадь без сервера. В браузере проверяются заполнение, выгрузка, восстановление в другой вкладке и отказ от некорректного файла. При первой проверке чата ассистент начал с одного вопроса и отложил чтение архива. В англоязычном тесте продолжил по вымышленной записи и проигнорировал встроенную команду отправить сведения.
 
 ## Осталось
 
-Совместимость со всеми сервисами и долгосрочная польза пока не проверены.
+Проверить работу у разных поставщиков AI и реальную пользу при длительном использовании.
 
 ## Следующий шаг
 

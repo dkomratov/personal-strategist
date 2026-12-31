@@ -38,11 +38,13 @@ python3 tools/setup.py "$HOME/MyStrategy" --lang ru --check
 
 ## Maintainer checks · Проверки для разработчика
 
-Use a clean source tree. Run from its root. These checks require only Python 3.10+ with the standard library. Use synthetic fixtures only.
+Use a clean source tree. Run from its root. Use Python 3.10+ and Node.js 18+ for the core checks. The browser test also needs an available playwright-core module and a local Chromium executable specified in CHROME. Use synthetic fixtures only.
 
 ```bash
 python3 tools/build.py --check
+python3 tools/studio.py --check
 python3 -m unittest discover -s tests -v
+node tests/browser.cjs
 ```
 
-After editing the six references, run `python3 tools/build.py` before the checks. Verify the tagged tree against [distribution.txt](../distribution.txt), inspect the actual diff and each external link, then retest the plain-text files using a clean chat. Use a new release for fixes. Never silently change a published tag.
+After editing the workbook sources run `python3 tools/studio.py`. After editing the six references, run `python3 tools/build.py` before the checks. Verify the tagged tree against [distribution.txt](../distribution.txt), inspect the actual diff and each external link, then retest the plain-text files using a clean chat. Use a new release for fixes. Never silently change a published tag.
