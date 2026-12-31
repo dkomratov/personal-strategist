@@ -67,4 +67,13 @@ module.exports = [
       for(const line of ['2026-04-02','2026-04-16','The bus will be on time.','I will be alert at work.',
         'I was tired until noon.','Try the later group.']) assert.ok(text.includes(line),line)
     }],
+  [8, {title:'Private choir review',day:'2096-01-31',cadence:'month',status:'done',strategy:'r8',
+    observation:'The choir met after breakfast.',decision:'Keep the later group.'},async ({assert,page,download})=>{
+      const link=page.locator('#tools button').filter({hasText:'.ics'})
+      assert.ok((await link.innerText()).includes('2096-02-29'))
+      const text=(await download(link)).toString()
+      assert.ok(text.includes('DTSTART;VALUE=DATE:20960229\r\nDTEND;VALUE=DATE:20960301\r\n'))
+      assert.match(text,/UID:[^\r\n]+\r\nDTSTAMP:\d{8}T\d{6}Z\r\n/)
+      assert.doesNotMatch(text,/choir|later group|ATTENDEE|VALARM|DESCRIPTION|ORGANIZER|RRULE|METHOD:/i)
+    }],
 ]

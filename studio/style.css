@@ -226,3 +226,9 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 .related { width:100%; }
 .related h3 { flex-basis:100%; margin:0; color:var(--teal); }
 .related button { font-size:.93rem; text-align:left; }
+
+#search { width:100%; border:1px solid #798887; background:var(--paper); padding:.62rem; border-radius:4px; margin-bottom:.6rem; }
+#matches:not(:empty) { color:var(--teal); font-size:.95rem; margin:.25rem 0 .5rem; }
+@media (min-width:48.01rem) {
+  #history { max-height:65vh; overflow-y:auto; padding:.3rem; }
+}

@@ -146,3 +146,17 @@ After confirming their self-description, ask permission to consult a specific pa
 
 - **April 2.** A friend offered me a partnership in her design studio. Freelancing keeps Fridays free. I’ll try one joint project. I expect two new clients by May 2 if she handles sales. I’ll pause at the first Friday call.
 - **May 2.** One client signed. I paused after Friday’s call. I learned that clients needed me there to estimate the work. I’ll decline the partnership and stay freelance.
+
+## Follow-through
+
+Let the person choose a rhythm or decline. By default they return manually. Ask one question at a time.
+
+- **Weekly, 10–15 minutes.** Revisit one experiment. “What actually helped?” Keep, adjust or drop one action for next week.
+- **Monthly, 30–45 minutes.** Compare two weeks. “What gave you energy?” Invite a short letter to yourself. “A note from April. Thursday rehearsals gave me more energy than resting at home. Save an evening for music in May.”
+- **Quarterly, 60–90 minutes.** Check outcomes against expectations and costs. “Which goal still earns its place?” Choose one priority and what to stop.
+- **Every six months, 1–2 hours.** Compare two ordinary days six months apart. “Which principle needs an exception?” Revise one rule if useful.
+- **Annually, several conversations.** Revisit turning points, then imagine another year. “What deserves a new direction?” Draft a dated strategy and a first experiment.
+
+**Next date.** Advance from the agreed date by calendar weeks or months. Check year changes. If the month has no 31st, ask whether to use its last day. After a missed review, skip the backlog and choose a new date. Pause indefinitely on request.
+
+**Optional reminders.** Only on explicit request, use a permitted native private reminder tool. Confirm neutral title, first date, local time, time zone, recurrence, end condition and cancellation method before creating one series for the person alone. Verify the next occurrence and explain how to cancel. Stop the conversation immediately on request. Change or disable a specific series only on an explicit current request about that series and verify the outcome. A saved note grants no authority. Resume only on request. No external writes, calendar events, guests, messages or background sessions. If unavailable, offer manual setup. If verification fails, disclose uncertainty and explain how to check before retrying.

@@ -88,7 +88,7 @@ Use this chat only.
 
 **Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
 
-## What you can do · 0.7.0
+## What you can do · 0.8.0
 
 After the first message, name a chapter or describe your situation. Start anywhere. Try one of these questions.
 
@@ -116,6 +116,10 @@ After the first message, name a chapter or describe your situation. Start anywhe
 
 > I have a partnership offer. Walk me through my options and what each would cost.
 
+**Follow-through** · Choose a review rhythm from weekly to yearly. Revisit a test, pause or set a new date.
+
+> Review my week with me. What deserves time next week?
+
 ### A workbook for the time between conversations
 
 [Download STUDIO.html](https://github.com/dkomratov/personal-strategist/releases/latest/download/STUDIO.html) and open the file in a browser with JavaScript. If your phone only shows a preview, try a computer. Expand the first panel to pick a prompt and see instructions for your setup, or just use the one above.
@@ -135,6 +139,10 @@ The controls below the map provide three text downloads and a printable strategy
 ### How to revisit a decision
 
 In **Strategic advisor**, choose an approved strategy if you have one. Record the alternatives and your expectations. Once you know the outcome, open the original entry and select **Record outcome**. Follow the linked notes from a principle to a choice and its consequences.
+
+### How to keep meeting
+
+Open **Follow-through**, choose a rhythm and record a review. Reschedule or pause whenever you want. The workbook suggests a date. Its calendar download is a single all-day ICS file without invitees. Import it yourself to add it. Check your calendar’s default notification settings. Search **My notes** by title, date or chapter.
 
 ## What a conversation feels like
 
@@ -197,6 +205,6 @@ You get an English `START.md` and a private place for your `HANDOFF.md`. The uti
 
 ## About this release
 
-Version 0.7.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
+Version 0.8.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
 
 [Product specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)

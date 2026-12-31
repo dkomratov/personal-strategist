@@ -85,6 +85,12 @@ async function run(browser, locale, width){
     if(after) await after({assert,page,download,locale,width})
   }
   assert.equal(fixture.at(-1)[0],count+1)
+  await page.fill('#search','morning choir')
+  assert.equal(await page.locator('#history button:visible').count(),1)
+  await page.fill('#search','unmatched-xyz')
+  assert.equal(await page.locator('#history button:visible').count(),0)
+  await page.fill('#search','')
+  assert.equal(await page.locator('#history button:visible').count(),total)
   const saved=await download(page.locator('#export'))
   assert.ok(await page.locator('#status button').isVisible())
   await page.locator('#status button').click()

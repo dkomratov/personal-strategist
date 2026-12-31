@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
-<title>Personal Strategist · 0.7.0</title>
+<title>Personal Strategist · 0.8.0</title>
 <style>
 :root {
   color-scheme: light;
@@ -234,6 +234,12 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 .related { width:100%; }
 .related h3 { flex-basis:100%; margin:0; color:var(--teal); }
 .related button { font-size:.93rem; text-align:left; }
+
+#search { width:100%; border:1px solid #798887; background:var(--paper); padding:.62rem; border-radius:4px; margin-bottom:.6rem; }
+#matches:not(:empty) { color:var(--teal); font-size:.95rem; margin:.25rem 0 .5rem; }
+@media (min-width:48.01rem) {
+  #history { max-height:65vh; overflow-y:auto; padding:.3rem; }
+}
 .strategy-map {
   --rail: clamp(2.25rem, 6vw, 3.25rem);
   margin: 2rem 0;
@@ -333,7 +339,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 <path d="M1 30L19 20L26 25L35 21L47 30Z" fill="#082f45"/>
 <path d="M14 32Q22 30 23 27T31 24" stroke="#ffe69b" fill="none" stroke-width="2"/>
 </svg>
-<span>Personal Strategist</span><small>v0.7.0</small>
+<span>Personal Strategist</span><small>v0.8.0</small>
 </div>
 <div class="actions">
 <button id="load" type="button"></button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -346,7 +352,10 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 <main class="layout">
 <aside class="side">
 <h2 id="steps"></h2><nav id="chapters"></nav>
-<h2 id="past"></h2><div id="history"></div>
+<h2 id="past"></h2>
+<input type="search" id="search" autocomplete="off" spellcheck="false" hidden>
+<div id="matches" role="status"></div>
+<div id="history"></div>
 </aside>
 <section class="paper">
 <p class="kicker" id="kicker"></p>
@@ -893,6 +902,117 @@ register({
   }
 })
 }
+{
+register({
+  id: 'review',
+  label: ['Follow-through', 'Сопровождение'],
+  hint: [
+    'Choose a rhythm for this review. The next date is a suggestion. You can change it, skip a review or pause. Nothing is scheduled automatically.',
+    'Выбери ритм встреч. Следующая дата предлагается для ориентира. Ее можно изменить, пропустить встречу или взять паузу. Ничего не назначается автоматически.'
+  ],
+  fields: [
+    ['cadence', ['Rhythm', 'Ритм'], [
+      ['week','Weekly · 10–15 minutes','Неделя · 10–15 минут'],
+      ['month','Monthly · 30–45 minutes','Месяц · 30–45 минут'],
+      ['quarter','Quarterly · 60–90 minutes','Квартал · 60–90 минут'],
+      ['half','Every six months · 1–2 hours','Полгода · 1–2 часа'],
+      ['year','Annual · several sessions','Год · несколько встреч']
+    ], true],
+    ['status', ['This review', 'Эта встреча'], [
+      ['done','Review now','Провести сейчас'], ['missed','Skip this one','Пропустить эту встречу'], ['pause','Pause','Взять паузу']
+    ], true],
+    ['strategy', ['Confirmed strategy to revisit', 'Подтвержденная стратегия для сверки'], 'ref:strategy', false],
+    ['observation', ['What happened and what it cost', 'Что произошло и какой ценой'], 'text', false],
+    ['decision', ['What I choose now', 'Что я выбираю сейчас'], 'line', false],
+    ['next', ['My own next date, if different', 'Своя дата следующей встречи, если нужна'], 'date', false]
+  ],
+  validate(v, prior, t) {
+    if (v.status==='pause') return ''
+    if (v.next && v.next <= v.day) return t('Pick a day after this entry.', 'Выбери день после даты записи.')
+    if (v.strategy && !prior.some(r=>r.id===v.strategy && r.kind==='strategy' && r.values.approved===true)) {
+      return t('Select a confirmed strategy.', 'Выбери подтвержденную стратегию.')
+    }
+    return ''
+  },
+  shift(day, months, days) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(day)) return ''
+    const date = new Date(day + 'T00:00:00Z')
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10)!==day) return ''
+    if (months) {
+      const start = date.getUTCDate()
+      date.setUTCMonth(date.getUTCMonth() + months + 1, 0)
+      date.setUTCDate(Math.min(start, date.getUTCDate()))
+    }
+    date.setUTCDate(date.getUTCDate() + days)
+    return date.getUTCFullYear() > 9999 ? '' : date.toISOString().slice(0,10)
+  },
+  nextDate(v) {
+    if (v.status==='pause') return ''
+    if (v.next) return v.next
+    if (v.cadence==='week') return this.shift(v.day,0,7)
+    return this.shift(v.day,{month:1,quarter:3,half:6,year:12}[v.cadence],0)
+  },
+  past(day) {
+    const now = new Date()
+    return day < new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+  },
+  analyze(v, prior, t) {
+    if (v.status==='pause') return [[t('Paused','Пауза'),t('No next date. Start a new review whenever you choose.',
+      'Следующей даты нет. Когда захочешь продолжить, начни новую встречу.')]]
+    const plans = {
+      week: [t('Which small action helped this week?', 'Какой маленький шаг помог на этой неделе?'),
+        t('One step to repeat or change', 'Один шаг, который стоит повторить или изменить')],
+      month: [t('What changed after several attempts?', 'Что изменилось после нескольких попыток?'),
+        t('A practice to keep, adjust or stop', 'Что оставить, изменить или прекратить')],
+      quarter: [t('Where did your actual time go compared with your priorities?', 'На что ушло время в сравнении с твоими приоритетами?'),
+        t('One priority and what it replaces', 'Один приоритет и что он заменит')],
+      half: [t('How well does your ordinary day fit the life you want?', 'Насколько обычный день похож на тот, которого ты хочешь?'),
+        t('A change to your routine or boundaries', 'Изменение распорядка или личных границ')],
+      year: [t('Which turning point changed what matters to you?', 'Какой поворот изменил твои представления о важном?'),
+        t('A dated revision of your strategy', 'Новая версия стратегии с датой')]
+    }
+    const rhythm = t(...this.fields[0][2].find(row=>row[0]===v.cadence).slice(1))
+    const [question, outcome] = plans[v.cadence]
+    const out = []
+    if (v.status==='missed') out.push([rhythm, t('Skipped. Resume from this date without catching up.',
+      'Встреча пропущена. Продолжай с этой даты, наверстывать не нужно.')])
+    else {
+      out.push([rhythm,question])
+      const s = prior.find(r=>r.id===v.strategy && r.kind==='strategy' && r.values.approved===true)?.values
+      if (s) out.push([t('My plan','Мой план'),[s.action,s.result,s.boundary].filter(Boolean).join('\n')])
+      if (v.observation) out.push([t('What happened','Что произошло'),v.observation])
+      out.push([outcome,v.decision || t('Still open.','Пока открыто.')])
+    }
+    const next = this.nextDate(v)
+    out.push([v.next ? t('My next date','Моя следующая дата') : t('Suggested date','Предложенная дата'),
+      next || t('Outside the supported range.', 'За пределами допустимых дат.')])
+    if (next && this.past(next)) out.push([t('Date passed','Дата прошла'),
+      t('Use New version and choose a later date before downloading a calendar file.',
+        'Открой новую версию и выбери будущую дату перед скачиванием файла календаря.')])
+    else if (next && this.shift(next,0,1)) out.push([t('Calendar file','Файл календаря'),
+      t('Optional all-day file without notes, guests or alarms. You choose whether to import it.',
+        'По желанию можно скачать файл на весь день без заметок, гостей и напоминаний. Импортируй его самостоятельно, если захочешь.')])
+    return out
+  },
+  calendar(day, t) {
+    const end = this.shift(day,0,1)
+    if (!end) return ''
+    const stamp = new Date().toISOString().slice(0,19).replace(/[-:]/g,'') + 'Z'
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Personal Strategist//Review//EN','BEGIN:VEVENT',
+      'UID:' + crypto.randomUUID(), 'DTSTAMP:' + stamp,
+      'DTSTART;VALUE=DATE:' + day.replace(/-/g,''), 'DTEND;VALUE=DATE:' + end.replace(/-/g,''),
+      'SUMMARY:' + t('Personal time','Личное время'), 'CLASS:PRIVATE','TRANSP:TRANSPARENT',
+      'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+  },
+  actions(actions,r,earlier,t,button,download) {
+    const next = this.nextDate(r.values)
+    if (!next || this.past(next) || !this.shift(next,0,1)) return
+    actions.append(button(t('Download .ics · ', 'Скачать .ics · ') + next, ()=>{
+      download('review.ics', new Blob([this.calendar(next,t)],{type:'text/calendar;charset=utf-8'}))
+    }))
+  }
+})
+}
 const prompts = [["Be my personal\nstrategist. Help me\ndecide who I want to be\nand set goals to match.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Read AGENTS.md,\n   all of START.md and\n   the fictional example\n   in examples/alex.md.\n\n2. Check your tools and\n   connections. Don't read\n   my private files yet.\n\n3. Suggest useful records\n   and how to share them.\n   Wait until I confirm\n   my self-description\n   and give permission\n   before reviewing them.\n\n4. Set up the assistant\n   to fit my needs within\n   this chat's limits.\n\n5. Agree with me on where\n   to save private notes.\n   Preserve old notes.\n   If memory is missing,\n   give me a handoff for\n   a new chat.\n\n6. Plan our sessions at\n   a pace that suits me.\n\n7. Verify the setup.\n   Tell me what works,\n   what's missing and how\n   to resume tomorrow.\n\nDo what you can yourself.\nIf you need my help,\nguide me step by step.\n\nStart our first session\nin English. Ask one\nquestion at a time and\nwait for my reply.", "Run a personal strategy\nsession with me using\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nRead START.md in full.\nTell me if you can't.\n\nBegin with a short chat\nin English. Ask one\nquestion at a time and\nwait for my reply.\nUse this chat only."], ["Стань моим личным\nстратегом. Помоги понять,\nкаким я хочу стать, и\nвыбрать цели в жизни.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Изучи AGENTS.md,\n   весь START.ru.md\n   и вымышленный пример\n   examples/alex.ru.md.\n\n2. Проверь доступные\n   инструменты и сервисы.\n   Личные файлы не читай.\n\n3. Подскажи, какие записи\n   помогут и как ими\n   поделиться. Изучай их\n   только после сверки\n   моего рассказа о себе\n   и с моего согласия.\n\n4. Настрой агента под мои\n   задачи с учетом того,\n   что позволяет чат.\n\n5. Согласуй со мной место\n   для личных итогов.\n   Не затирай мои записи.\n   Если нет памяти, дай\n   текст для переноса\n   в новый чат.\n\n6. Составь программу\n   встреч в моем темпе.\n\n7. Проверь настройку.\n   Расскажи, что работает,\n   чего не хватает и как\n   продолжить завтра.\n\nЧто можешь, сделай сам.\nЕсли нужна моя помощь,\nобъясни все по шагам.\n\nНачни первую встречу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.", "Проведи со мной\nличную стратсессию по\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nПрочитай START.ru.md\nцеликом. Если не можешь,\nскажи мне об этом.\n\nНачни короткую беседу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.\nТолько в этом чате."]];
 function launch(root, t, make, button, prompts) {
   root.replaceChildren(make('summary', t('Start with your AI assistant', 'Начать с AI-ассистентом')));
@@ -1101,6 +1221,17 @@ function download(name, blob) {
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
+function searchHistory(){
+  const query=$('search').value.trim().toLowerCase().split(/\s+/);
+  let matches=0;
+  for(const item of $('history').children){
+    const text=item.innerText || item.textContent;
+    item.hidden=!query.every(q=>text.toLowerCase().includes(q));
+    if(!item.hidden) matches++;
+  }
+  set('matches',query[0]?t('Found · ','Найдено · ')+matches:'');
+}
+$('search').oninput=searchHistory;
 function menu() {
   set('steps', t('Chapters','Разделы'));
   set('past', t('My notes','Мои записи') + ' · ' + records.length);
@@ -1110,13 +1241,22 @@ function menu() {
     b.prepend(make('span',String(i+1).padStart(2,'0'),'num'));
     $('chapters').append(b);
   });
+  $('search').hidden=records.length<2;
+  $('search').placeholder=t('Title, date, chapter…','Тема, дата, раздел…');
+  $('search').setAttribute('aria-label',t('Find a note by title, date or chapter','Найти запись по теме, дате или разделу'));
   $('history').replaceChildren();
   for(const r of [...records].reverse()){
     const b=button(r.title,()=>select(byKind(r.kind),r),r===current?'active':'');
     b.append(make('small',r.day+' · '+t(...byKind(r.kind).label)));
+    if(r.kind==='review'){
+      const next=byKind('review').nextDate(r.values);
+      b.append(make('small',next ? t('Proposed · ','Предложено · ')+next :
+        r.values.status==='pause'?t('Paused','Пауза'):t('No date','Без даты')));
+    }
     $('history').append(b);
   }
   if(!records.length) $('history').append(make('small',t('Your first entry will appear here.','Здесь появится первая запись.')));
+  searchHistory();
   $('export').disabled=!records.length;
 }
 function valuesOf(form, preserve=false) {
@@ -1196,7 +1336,8 @@ function buildForm(draft) {
         'Запиши, что произошло. Прежние ожидания сохранятся в исходной записи.'));
       else set('lead',t(...active.hint));
     };
-    let last=original.value, actualFor=last;
+    let last=original.value, actualFor=draft?.actualFor||last;
+    original.dataset.actualFor=actualFor;
     original.addEventListener('change',()=>{
       const target=original.value;
       const field=key=>form.elements.namedItem(key);
@@ -1212,7 +1353,7 @@ function buildForm(draft) {
         field('title').value=records.find(r=>r.id===target).title;
       }
       if(target) actualFor=target;
-      last=target;
+      original.dataset.actualFor=actualFor; last=target;
       switchMode();
     });
     switchMode();
@@ -1273,6 +1414,11 @@ function show(r) {
     }));
     actions.prepend(group);
   }
+  if(r.kind==='review'){
+    actions.append(button(t('Start another review','Начать новый обзор'),()=>{
+      select(active,null,{day:today(),title:r.title,cadence:r.values.cadence,strategy:r.values.strategy});
+    },'another-review'));
+  }
   if(r.kind==='decision' && !r.values.original){
     actions.append(button(t('Record outcome','Записать результат'),()=>{
       select(active,null,{day:today(),title:r.title,original:r.id});
@@ -1308,7 +1454,7 @@ $('form').onsubmit=e=>{
   if(records.length>=1000 || row.id.length>8 || new Blob([archive([...records,row])]).size>limit){
     message(t('Workbook full. Export before starting a new one.','Тетрадь заполнена. Сохрани ее перед началом новой.'));return;
   }
-  records.push(row);
+  records.push(row); $('search').value='';
   changed=true; dirty=false; current=row;
   render(); $('kicker').scrollIntoView({block:'start'});
 };
@@ -1328,7 +1474,7 @@ $('file').onchange=async e=>{
     if(file.size>limit) throw Error();
     const imported=readArchive(await file.text());
     if((records.length||dirty) && !confirm(t('Replace this tab with the selected file?', 'Заменить данные вкладки содержимым выбранного файла?')))return;
-    records=imported; current=records.at(-1)||null; active=current?byKind(current.kind):chapters[0];
+    $('search').value=''; records=imported; current=records.at(-1)||null; active=current?byKind(current.kind):chapters[0];
     changed=false; dirty=false; render();
   } catch {
     message(t('File not loaded. Check the format and workbook version. Current data is unchanged.','Файл не открыт. Проверь формат и версию тетради. Текущие записи сохранены во вкладке.'));
@@ -1336,6 +1482,7 @@ $('file').onchange=async e=>{
 };
 $('lang').onclick=()=>{
   const draft=current?null:valuesOf($('form'),true);
+  if(draft && active.id==='decision') draft.actualFor=$('field-original').dataset.actualFor;
   language=t('ru','en'); render(draft);
 };
 function clearSheet(){

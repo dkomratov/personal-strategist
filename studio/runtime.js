@@ -76,6 +76,17 @@ function download(name, blob) {
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
+function searchHistory(){
+  const query=$('search').value.trim().toLowerCase().split(/\s+/);
+  let matches=0;
+  for(const item of $('history').children){
+    const text=item.innerText || item.textContent;
+    item.hidden=!query.every(q=>text.toLowerCase().includes(q));
+    if(!item.hidden) matches++;
+  }
+  set('matches',query[0]?t('Found · ','Найдено · ')+matches:'');
+}
+$('search').oninput=searchHistory;
 function menu() {
   set('steps', t('Chapters','Разделы'));
   set('past', t('My notes','Мои записи') + ' · ' + records.length);
@@ -85,13 +96,22 @@ function menu() {
     b.prepend(make('span',String(i+1).padStart(2,'0'),'num'));
     $('chapters').append(b);
   });
+  $('search').hidden=records.length<2;
+  $('search').placeholder=t('Title, date, chapter…','Тема, дата, раздел…');
+  $('search').setAttribute('aria-label',t('Find a note by title, date or chapter','Найти запись по теме, дате или разделу'));
   $('history').replaceChildren();
   for(const r of [...records].reverse()){
     const b=button(r.title,()=>select(byKind(r.kind),r),r===current?'active':'');
     b.append(make('small',r.day+' · '+t(...byKind(r.kind).label)));
+    if(r.kind==='review'){
+      const next=byKind('review').nextDate(r.values);
+      b.append(make('small',next ? t('Proposed · ','Предложено · ')+next :
+        r.values.status==='pause'?t('Paused','Пауза'):t('No date','Без даты')));
+    }
     $('history').append(b);
   }
   if(!records.length) $('history').append(make('small',t('Your first entry will appear here.','Здесь появится первая запись.')));
+  searchHistory();
   $('export').disabled=!records.length;
 }
 function valuesOf(form, preserve=false) {
@@ -171,7 +191,8 @@ function buildForm(draft) {
         'Запиши, что произошло. Прежние ожидания сохранятся в исходной записи.'));
       else set('lead',t(...active.hint));
     };
-    let last=original.value, actualFor=last;
+    let last=original.value, actualFor=draft?.actualFor||last;
+    original.dataset.actualFor=actualFor;
     original.addEventListener('change',()=>{
       const target=original.value;
       const field=key=>form.elements.namedItem(key);
@@ -187,7 +208,7 @@ function buildForm(draft) {
         field('title').value=records.find(r=>r.id===target).title;
       }
       if(target) actualFor=target;
-      last=target;
+      original.dataset.actualFor=actualFor; last=target;
       switchMode();
     });
     switchMode();
@@ -248,6 +269,11 @@ function show(r) {
     }));
     actions.prepend(group);
   }
+  if(r.kind==='review'){
+    actions.append(button(t('Start another review','Начать новый обзор'),()=>{
+      select(active,null,{day:today(),title:r.title,cadence:r.values.cadence,strategy:r.values.strategy});
+    },'another-review'));
+  }
   if(r.kind==='decision' && !r.values.original){
     actions.append(button(t('Record outcome','Записать результат'),()=>{
       select(active,null,{day:today(),title:r.title,original:r.id});
@@ -283,7 +309,7 @@ $('form').onsubmit=e=>{
   if(records.length>=1000 || row.id.length>8 || new Blob([archive([...records,row])]).size>limit){
     message(t('Workbook full. Export before starting a new one.','Тетрадь заполнена. Сохрани ее перед началом новой.'));return;
   }
-  records.push(row);
+  records.push(row); $('search').value='';
   changed=true; dirty=false; current=row;
   render(); $('kicker').scrollIntoView({block:'start'});
 };
@@ -303,7 +329,7 @@ $('file').onchange=async e=>{
     if(file.size>limit) throw Error();
     const imported=readArchive(await file.text());
     if((records.length||dirty) && !confirm(t('Replace this tab with the selected file?', 'Заменить данные вкладки содержимым выбранного файла?')))return;
-    records=imported; current=records.at(-1)||null; active=current?byKind(current.kind):chapters[0];
+    $('search').value=''; records=imported; current=records.at(-1)||null; active=current?byKind(current.kind):chapters[0];
     changed=false; dirty=false; render();
   } catch {
     message(t('File not loaded. Check the format and workbook version. Current data is unchanged.','Файл не открыт. Проверь формат и версию тетради. Текущие записи сохранены во вкладке.'));
@@ -311,6 +337,7 @@ $('file').onchange=async e=>{
 };
 $('lang').onclick=()=>{
   const draft=current?null:valuesOf($('form'),true);
+  if(draft && active.id==='decision') draft.actualFor=$('field-original').dataset.actualFor;
   language=t('ru','en'); render(draft);
 };
 function clearSheet(){
