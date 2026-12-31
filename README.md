@@ -19,7 +19,7 @@ Read START.md in full. Begin with a short conversation in English. Ask one quest
 
 ## What a conversation feels like
 
-“Spend more time with the kids” has been on your list for years. Your assistant asks about a moment you hate missing. It turns out your child starts telling you the good stuff on the drive home from school, just as you reach the second traffic light. By dinner, all you get is “fine.”
+“Spend more time with the kids” has been on your list for years. Your assistant asks about a moment you hate missing. It turns out your child starts telling you the good stuff on the walk home from school, just as you reach the second traffic light. By dinner, all you get is “fine.”
 
 Now there's a choice you can explore. What happens at the workshop in the half hour before you need to leave? Who decides when to schedule customer calls? What would be worth trying for two weeks?
 

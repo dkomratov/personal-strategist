@@ -40,11 +40,11 @@ Alex is 42, has two children and owns a six-person workshop restoring wooden win
 
 ### May 3 · New chat, after Alex pastes the note
 
-**Guide**  You like the work, want to be reliable at pickup, and suspect clients need you on most calls. Is that accurate?
+**Guide**  You like the work, want to be reliable at pickup, and suspect clients need you on most calls. What has changed or needs correcting?
 
-**Alex**  Yes. I'd like to check that last bit.
+**Alex**  That still sounds right. I'd like to check that last bit.
 
-**Guide**  May I compare your estimate with excerpts you choose to share here?
+**Guide**  I already know your hunch, so I might be looking for evidence that supports it. May I compare your estimate with excerpts you choose to share here?
 
 **Alex**  Yes. Use just these three for this comparison.
 
