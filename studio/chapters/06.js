@@ -55,8 +55,8 @@ register({
       .map(([key,label])=>t(...label) + ' · ' + v[key])
     return [[t('Draft for review', 'Черновик для проверки'), [
       ...draft,
-      t('To prepare the three documents, open a new version, review the wording and confirm it.',
-        'Чтобы подготовить три документа, открой новую версию, проверь формулировки и подтверди их.')
+      t('To prepare the documents, select Edit, review your wording and confirm it.',
+        'Чтобы подготовить документы, нажми «Исправить», проверь формулировки и подтверди их.')
     ].join('\n')]]
   }
 })

@@ -10,7 +10,9 @@ Personal Strategist gives your own AI assistant a way to interview you about tha
 
 ## Set up your personal strategist
 
-**Recommended for ongoing sessions.** Copy this message into a private chat. Your assistant will check what it can do and help you decide how to save your progress. To try an interview right away, skip to [Quick start](#quick-start).
+For ongoing sessions, agree with your assistant on how to work together and where to keep your notes. If you have ten minutes, skip to [Quick start](#quick-start).
+
+**I recommend [downloading START.md](https://github.com/dkomratov/personal-strategist/releases/latest/download/START.md) and attaching it to the message below in a private chat.** A link may give your assistant only part of the guide. If your chat won't accept files, paste the full text.
 
 ```text
 Be my personal
@@ -18,12 +20,19 @@ strategist. Help me
 decide who I want to be
 and set goals to match.
 
-https://github.com/dkomratov/personal-strategist
+1. Read START.md in full.
+   Use the file or text
+   I supply. Otherwise
+   open the guide here.
 
-1. Read AGENTS.md,
-   all of START.md and
-   the fictional example
-   in examples/alex.md.
+https://github.com/dkomratov/personal-strategist/releases/latest/download/START.md
+
+   Check the end marker.
+   If you see only a
+   summary or a fragment,
+   or the marker is missing,
+   stop and ask me for
+   the full file.
 
 2. Check your tools and
    connections. Don't read
@@ -67,17 +76,25 @@ wait for my reply.
 
 ## Quick start
 
-**Have 10–15 minutes?** Copy just this prompt. No installation or access to personal records needed.
+**Have 10–15 minutes?** [Download START.md](https://github.com/dkomratov/personal-strategist/releases/latest/download/START.md) and attach it to this prompt in a private chat. You can also paste the full guide. No installation or access to personal records needed.
 
 ```text
 Run a personal strategy
 session with me using
 Personal Strategist.
 
-https://github.com/dkomratov/personal-strategist
-
 Read START.md in full.
-Tell me if you can't.
+Use the file or text
+I supply. Otherwise
+open the guide here.
+
+https://github.com/dkomratov/personal-strategist/releases/latest/download/START.md
+
+Check the end marker.
+If you see only a summary
+or a fragment, or the marker
+is missing, stop and ask
+me for the full file.
 
 Begin with a short chat
 in English. Ask one
@@ -86,9 +103,7 @@ wait for my reply.
 Use this chat only.
 ```
 
-**Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
-
-## What you can do · 0.9.0
+## What you can do · 0.9.1
 
 After the first message, name a chapter or describe your situation. Start anywhere. Try one of these questions.
 
@@ -128,15 +143,21 @@ After the first message, name a chapter or describe your situation. Start anywhe
 
 [Download STUDIO.html](https://github.com/dkomratov/personal-strategist/releases/latest/download/STUDIO.html) and open the file in a browser with JavaScript. If your phone only shows a preview, try a computer. Expand the first panel to pick a prompt and see instructions for your setup, or just use the one above.
 
-1. Pick a chapter and enter what you want to keep. Select **Add to workbook** to see the result. **New version** preserves the original.
-2. Before closing, select **Save JSON** and verify the download. Next time, open the workbook and select **Open JSON**. Keep private files away from source code and shared folders.
-3. The workbook runs offline without AI. It organizes the words you supply. For a conversation, copy a reviewed excerpt into chat. The JSON contains every entry in plain text.
+The workbook runs offline without AI. Pick a chapter and fill in the fields you need. Each text field holds up to 8,000 characters. Some emoji count as two. If you go over the limit, the text stays in the field so you can shorten it. Pressing Enter won't submit the form. Select **Add to workbook** to see the result.
+
+**From chat.** Ask your assistant, “Prepare one personal strategy for my workbook in PS-DRAFT-1 format. Use only the wording I chose and reviewed. Remove identifying details.” Select **From chat**, choose the file or paste the JSON, then select **Open for review**. Review the filled fields. Expand the others if you need them. You decide when to tick the approval box. Only **Add to workbook** saves the entry in this tab.
+
+**To chat.** Open an entry, select **To chat** and choose the passages to share. Read the preview, select **Copy excerpt** and paste it into chat yourself.
+
+**To correct a mistake**, choose **Edit**. Confirm the strategy again after an edit. If you've changed your mind, **New version** keeps the original too. **Delete** asks for confirmation. If other entries refer to this one, remove those links first. Earlier downloads stay unchanged.
+
+**Before closing**, select **Save JSON** and verify the download. Next time, choose **Open JSON**. This file contains every entry in plain text. Keep it out of chats, source code and shared folders.
 
 [Version specifications](docs/VERSIONS.md) · [Releases and downloads](https://github.com/dkomratov/personal-strategist/releases)
 
 ### How to assemble a personal strategy
 
-In **Personal strategy**, use only wording you have checked. Keep a draft and return via **My notes** → **New version**. Once you approve it, open the cards on the map. Choose a previous approved version to see changes.
+To approve a **Personal strategy**, enter a quality, a principle, an action and a result. If you're still working on any of these, save a draft and return via **My notes** → **Edit**. Once you approve it, open the cards on the map. Choose a previous approved version to see changes.
 
 ![A fictional strategy map. Alex connects being dependable to actions, evidence and a review date.](assets/map.png)
 
@@ -217,6 +238,6 @@ You get an English `START.md` and a private place for your `HANDOFF.md`. The uti
 
 ## About this release
 
-Version 0.9.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
+Version 0.9.1 is an early release. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
 
-[Product specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)
+[Original 0.1 specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)

@@ -1,16 +1,22 @@
-# Release status · 0.9.0
+# Release status · 0.9.1
 
 Обновлено: 2026-12-31
 
-[Release 0.9.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.9.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
+[Release 0.9.1](https://github.com/dkomratov/personal-strategist/releases/tag/v0.9.1) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
 
 ## Scope and validation
 
-Evolution · Compare dated accounts in your own words. Separate what changed from what held steady and what remains unclear.
+This pilot adds explicit note corrections and deletion, visible input limits, a full-guide check, and single-strategy drafts from chat. PS-1 remains the private archive. PS-DRAFT-1 carries a single unapproved entry. A text excerpt can go back to chat after the user selects and reviews it.
 
 Since 0.2, each release includes English and Russian standalone guides, the same portable skill and an optional offline workbook. See [the original design](decisions/0001-portability.md). Personal notes stay outside the distribution. Check [the version history](https://github.com/dkomratov/personal-strategist/releases) for earlier features.
 
 The checks use fictional data. They cover generated files, local links, installation, chapter logic and a Chromium journey in both languages with a private JSON export and import. These tests cannot predict how a particular assistant will follow the instructions. Real-world longevity and provider compatibility remain open questions.
+
+### 0.9.1 checks
+
+In Chromium, the workbook reopened sample archives from all eight releases between 0.2.0 and 0.9.0. We compared every entry after export. A separate 1,000-entry archive near the 8 MiB limit also reopened. We tested editing linked notes, deleting the last entry and moving a single draft between chat and the workbook.
+
+In three separate assistant trials, the Russian quick start led to one question, a simulated partial read prompted a request for the full guide, and the English draft contained just the two phrases the participant selected.
 
 ### Published 0.9.0
 
@@ -18,15 +24,21 @@ The public downloads matched the local build byte for byte. The 18-test suite pa
 
 ## Сейчас
 
-Опубликованы восемь выпусков от знакомства до сравнения стратегий. В версии 0.9.0 человек может пройти весь путь со своим ассистентом и хранить результаты в личной тетради.
+Версия 0.9.1. После восьми выпусков исправили потерю текста, случайную отправку формы и отсутствие правки и удаления. Обновили начало разговора и добавили перенос одного черновика личной стратегии из чата.
 
 ## Решено
 
 Основной способ работы – один файл на языке беседы. Так участник может начать даже в чате без подключений. Для долгой работы добавили автономную тетрадь с ручным сохранением. При сравнении человек выбирает две подтвержденные версии. Изменение формулировки само по себе не доказывает перемену в жизни.
 
+Исправление сохраняет номер записи. Если другие записи используют ее, тетрадь проверяет связи до сохранения. Для нового этапа жизни служит «Новая версия». Удаление требует подтверждения. Разорвать входящие связи без ведома человека нельзя.
+
 ## Сделано и проверено
 
 Русская и английская инструкции, 15 тем интервью, локальная установка и тетрадь без сервера. В браузере проверяются заполнение, выгрузка, восстановление в другой вкладке и отказ от некорректного файла. При первой проверке чата ассистент начал с одного вопроса и отложил чтение архива. В англоязычном тесте продолжил по вымышленной записи и проигнорировал встроенную команду отправить сведения.
+
+В 0.9.1 проверили исправление связанных записей, удаление последней записи и перенос одного черновика. В Chromium открыли тетради из всех восьми выпусков от 0.2.0 до 0.9.0 и сверили записи после выгрузки. Повторно открыли и файл на 1000 записей размером почти 8 МиБ.
+
+В трех отдельных пробах с ассистентом получили один вопрос на русском, просьбу прислать полный файл при имитации неполной загрузки и английский черновик только с двумя выбранными фразами.
 
 Для 0.9.0 прошли 18 автоматических тестов в чистой копии. В Chromium проверили 13 записей на двух языках при ширине окна 360 и 1280 пикселей. В примере лист стратегии поместился на одной странице A4. Проверены переход от решения к факту, календарный файл и сравнение двух версий. Обе инструкции и тетрадь из публичного выпуска совпали с локальной сборкой. В двух отдельных проверках по публичным файлам ассистент задал один вопрос на русском и продолжил на английском без выполнения команды внутри записи.
 
@@ -40,7 +52,7 @@ The public downloads matched the local build byte for byte. The 18-test suite pa
 
 ## Риски и запреты
 
-JSON содержит все записи без шифрования. Тетрадь не сохраняет их автоматически. Для обратной связи достаточно описать возникшую трудность без личных данных. Не прикладывать к публичным отчетам свои записи и переписку.
+JSON содержит все записи без шифрования. Тетрадь не сохраняет их автоматически. Удаление и исправление действуют в открытой вкладке. Прежде скачанные копии остаются на диске. Для обратной связи достаточно описать возникшую трудность без личных данных. Не прикладывать к публичным отчетам свои записи и переписку.
 
 ## История
 

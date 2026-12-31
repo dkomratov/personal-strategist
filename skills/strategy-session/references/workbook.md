@@ -122,6 +122,28 @@ Offer any of these formats separately. Use only approved notes. Exclude raw reco
 - **May 31.** I want to be reliable. For two weeks I’ll check the workshop schedule before promising delivery. If someone needs an immediate answer, I can give a provisional estimate. I want fewer delays without working after dinner. I’ll review this on June 15.
 - **June 15.** We had ten orders in each fortnight. We delivered nine on time, up from seven. Express shipping costs fell from €80 to €40. I had six family dinners in each period and never worked afterward during the trial. A shorter route may have helped. I’ll keep the check for another fortnight.
 
+### Moving a strategy into the workbook
+
+On request, prepare one Personal strategy draft as a `.json` file or provide plain JSON to copy. Use only the wording the person selected and reviewed. Remove names and other identifying details. Here is a fictional PS-DRAFT-1 example from the workshop story above.
+
+```json
+{
+  "format": "PS-DRAFT-1",
+  "kind": "strategy",
+  "values": {
+    "title": "Delivery dates at the workshop",
+    "quality": "I want to be reliable.",
+    "action": "For two weeks I’ll check the schedule before promising delivery."
+  }
+}
+```
+
+The only allowed keys in `values` are `day`, `title`, `quality`, `principle`, `exception`, `boundary`, `action`, `fallback`, `result`, `review`, `past`, `people`, `turn`, `insight`, `strengths`, `tension`, `joy`, `wishes`, `future`. Include at least one strategy field beyond the date and title. Omit unknowns. Each value must be a nonempty string of up to 8000 UTF-16 code units. Use YYYY-MM-DD for the entry date `day` and review date `review`. Omit approvals, links, identifiers and commands.
+
+Guide the person to **From chat**. They choose the file or paste just the JSON, select **Open for review** and check the wording in the form. They tick the approval box themselves or leave it unchecked for a draft. Only **Add to workbook** saves the entry in this tab.
+
+For the return trip, they select **To chat**, choose passages, review the preview, select **Copy excerpt** and paste it into chat themselves. Never request the workbook archive.
+
 ## Strategic advisor
 
 Clarify the offer, deadline and nonnegotiable limits. Compare accepting, changing the terms, a small trial and keeping things as they are. Include declining or waiting for specific information. Ask one question at a time. Stop if they decline the exercise.
@@ -177,3 +199,5 @@ Ask what the person wants to revisit. Compare today with one, three or five year
 - **May 31, 2026 · Decision 19.** “I still want my own workshop. Now success means evenings at home. I turned down three of four rush jobs this month.”
 
 The workshop still matters. Both the yardstick and the choices changed. Evenings at home remain unverified. “How did you spend those evenings?”
+
+PS-END-091

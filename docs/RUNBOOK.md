@@ -36,6 +36,12 @@ python3 tools/setup.py "$HOME/MyStrategy" --lang ru --check
 
 **Приватность, копирование и обновление.** Сервер, сеть, ключи, база данных и автозапуск проекту не нужны. Отдельно проверь настройки своего чата, обмена файлами и резервных копий. Выбери папку вне репозиториев, общего доступа и облачной синхронизации. Утилита не видит все программы синхронизации и настройки файловой системы. Сохрани проверенные записи в своем личном резервном хранилище. Для обновления скачай нужный выпуск, создай вторую папку, проверь ее и перенеси в нее только свои проверенные записи. Для возврата открой прежнюю папку. Личные записи не должны попадать даже в твою копию репозитория.
 
+## Local transfer · Локальный перенос
+
+**From chat** accepts only one PS-DRAFT-1 strategy, as a UTF-8 JSON file or pasted text. Use the examples in the standalone guides for a test. Check the preview and add it as a draft. **Open JSON** restores a full PS-1 archive and asks before replacing any work in this tab. **Save JSON** creates a new download. Keep previous files private and check that you have the intended version before closing the tab. Earlier workbook releases may reject extended text from 0.9.1. Use a separate copy of the original archive if you return to an earlier release.
+
+**Из чата** загружает одну стратегию PS-DRAFT-1 из текста или файла JSON в UTF-8. Примеры для проверки есть в инструкциях START. Проверь форму и добавь черновик. **Открыть JSON** восстанавливает всю тетрадь PS-1 и запрашивает подтверждение перед заменой записей или правок. **Сохранить JSON** создает новую выгрузку. Старые файлы сохраняются отдельно. Проверь загрузку перед закрытием вкладки. Прежние версии могут не прочесть длинные поля из 0.9.1. Для отката к ним используй отдельную копию исходной тетради.
+
 ## Maintainer checks · Проверки для разработчика
 
 Use a clean source tree. Run from its root. Use Python 3.10+ and Node.js 18+ for the core checks. The browser test also needs an available playwright-core module and a local Chromium executable specified in CHROME. Use synthetic fixtures only.
@@ -45,9 +51,11 @@ python3 tools/build.py --check
 python3 tools/studio.py --check
 python3 -m unittest discover -s tests -v
 node tests/browser.cjs
+node tests/notes.cjs
+node tests/exchange.cjs
 ```
 
-After editing the workbook sources run `python3 tools/studio.py`. After editing the six references, run `python3 tools/build.py` before the checks. Verify the tagged tree against [distribution.txt](../distribution.txt), inspect the actual diff and each external link, then retest the plain-text files using a clean chat. Use a new release for fixes. Never silently change a published tag.
+After changing the prompts in either README or editing the workbook sources run `python3 tools/studio.py`. After editing the six references, run `python3 tools/build.py` before the checks. Verify the tagged tree against [distribution.txt](../distribution.txt), inspect the actual diff and each external link, then retest the plain-text files using a clean chat. Use a new release for fixes. Never silently change a published tag.
 
 ## Which route works here? · Что доступно в моей среде
 

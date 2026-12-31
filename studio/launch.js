@@ -33,7 +33,7 @@ function launch(root, t, make, button, prompts) {
   text.rows = 8;
   function update() {
     hint.textContent = {
-      chat: t('Paste the message into a private chat. If the link fails, attach START.md or paste it in full.', 'Вставь сообщение в личный чат. Если ссылка не откроется, приложи START.ru.md или вставь его целиком.'),
+      chat: t('Attach START.md or paste it in full with the prompt. If using the link alone, make sure the guide arrived in full.', 'Приложи START.ru.md к сообщению или вставь весь текст. Если передаешь только ссылку, убедись, что ассистент прочел инструкцию целиком.'),
       project: t('Add START.md to a private project. Paste the message into a new chat there.', 'Добавь START.ru.md в личный проект. Открой в нем новый чат и вставь сообщение.'),
       local: t('Open your agent in a separate folder. Point it to START.md and paste the message.', 'Открой агента в отдельной папке. Укажи путь к START.ru.md и вставь сообщение.')
     }[host.value];

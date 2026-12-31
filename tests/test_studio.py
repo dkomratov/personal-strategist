@@ -43,6 +43,22 @@ class StudioTest(unittest.TestCase):
             workbook = (ROOT / f"skills/strategy-session/references/workbook{suffix}.md").read_text(encoding="utf-8")
             self.assertGreaterEqual(len(re.findall("^## ", workbook, re.M)), count)
 
+    def test_full_guide_before_session(self):
+        marker = "PS-END-" + (ROOT / "VERSION").read_text().strip().replace(".", "")
+        for suffix in ("", ".ru"):
+            with self.subTest(suffix=suffix):
+                guide = (ROOT / f"START{suffix}.md").read_text(encoding="utf-8")
+                self.assertEqual(guide.count(marker), 1)
+                self.assertIn(f"\n{marker}\n\n```text\nMIT License\n", guide)
+                readme = (ROOT / f"README{suffix}.md").read_text(encoding="utf-8")
+                url = f"https://github.com/dkomratov/personal-strategist/releases/latest/download/START{suffix}.md"
+                self.assertIn(url, readme.split("```text", 1)[0])
+                for prompt in re.findall(r"^```text\n(.*?)\n```$", readme, re.M | re.S):
+                    self.assertIn(url, prompt)
+                    self.assertNotIn(marker, prompt)
+                    self.assertIn("метк" if suffix else "marker", prompt)
+                    self.assertIn("попроси" if suffix else "ask", prompt)
+
     def test_manifest(self):
         manifest = (ROOT / "distribution.txt").read_text().splitlines()
         self.assertEqual(sorted(set(manifest)), manifest)

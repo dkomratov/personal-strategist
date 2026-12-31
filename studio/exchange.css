@@ -1,0 +1,55 @@
+#exchange {
+  width: min(42rem, 100% - 1.5rem);
+  max-width: none;
+  max-height: calc(100vh - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: .3rem solid var(--teal);
+  border-radius: .45rem;
+  box-shadow: 0 .75rem 3rem #09273940;
+}
+
+#exchange::backdrop { background: #092739a6; }
+.exchange-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+#exchange-title { margin: 0; font: bold clamp(1.5rem, 5vw, 2rem)/1.12 var(--serif); }
+#exchange-close { flex: none; padding-inline: .75rem; }
+#exchange-hint { color: var(--muted); margin: .8rem 0 1rem; }
+#exchange .field { margin: 1rem 0; }
+#exchange textarea { min-height: 8rem; height: clamp(9rem, 27vh, 18rem); }
+#exchange textarea:disabled { background: #f3efe4; opacity: 1; }
+#exchange textarea[aria-invalid] { border-color: #8e3220; }
+#exchange-status, #exchange-error { font-size: .94rem; font-weight: 600; margin: 0; }
+#exchange-status:not(:empty) { margin-top: .8rem; color: var(--teal); }
+#exchange-error:not(:empty) { margin-bottom: 1rem; color: #8e3220; }
+
+#exchange-sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: .35rem;
+  min-width: 0;
+  max-height: clamp(11rem, 28vh, 17rem);
+  overflow: auto;
+  border: 0;
+  padding: 0;
+}
+#exchange-sections legend { margin-bottom: .45rem; padding: 0; color: var(--navy); font-weight: 600; }
+#exchange-sections label {
+  min-width: 0;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: white;
+  font-size: .95rem;
+  font-weight: 500;
+}
+#exchange-sections label:hover { border-color: var(--teal); }
+#exchange-sections label:has(:checked) { background: #e2ebe7; border-color: var(--teal); }
+@media print {
+  #exchange, #exchange::backdrop, #from-chat, #to-chat { display: none !important; }
+}

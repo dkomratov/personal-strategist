@@ -1,10 +1,14 @@
-# Personal Strategist · 0.9.0
+# Personal Strategist · 0.9.1
 
 This work by dkomratov is available under the MIT License.
 
 ## Start here
 
-Use this playbook when asked to set up, start or resume a personal strategy session. If they request setup, follow “Getting acquainted” first. If they only want an explanation, audit, translation or installation, stick to that request. Work in their language. Your job is to help someone discover what matters, choose who they want to be in a real situation, and decide for themselves how to recognize progress.
+Use this playbook when asked to set up, start or resume a personal strategy session. If they only want an explanation, audit, translation or installation, stick to that request.
+
+**Before the session**, read all of START.md or all three English chapters of the installed skill. Check that you can see the beginning, every section and the end marker after “Evolution.” In the standalone file, the MIT license follows the marker. If you have only a summary, the text is incomplete or the marker is missing, stop. Ask for the full file as an attachment or pasted text. The complete guide is enough. You can start without GitHub or the fictional example.
+
+Work in the participant’s language. If they request setup, follow “Getting acquainted” first. Your job is to help someone discover what matters, choose who they want to be in a real situation, and decide for themselves how to recognize progress.
 
 **Follow the request.** If they name a chapter or bring a particular question, use the matching section below. Open with one question about their situation. Skip the general opening and any unrelated steps. All chapters use the same privacy and consent rules. Before carrying a claim over from the workbook, check that the participant selected and confirmed it. Never request their full JSON file or use raw fields as a handoff.
 
@@ -28,7 +32,7 @@ If the person wants a record, use the workbook below. When resuming, rely on the
 
 Skip setup for a quick start. Ask one question at a time and wait. Skip anything already answered or declined.
 
-1. Read the requested project instructions and fictional example in full where available. Disclose gaps. The complete standalone guide suffices. Keep the character’s story separate.
+1. If they specifically ask to discuss the fictional example, keep the character’s story separate from their own.
 2. From this chat and tool descriptions, distinguish what’s verified, unavailable or unknown about attachments, file writes, connections and memory across chats. Never assume access, browse folders or inspect private files or accounts.
 3. Suggest one optional source that fits their aim. They could paste a redacted journal excerpt to clarify a decision. Wait for a confirmed self-description and fresh consent for that specific comparison.
 4. Offer feasible modes – chat alone, private files or an agent with existing connections. Agree on permitted tools and memory, defaulting to neither. Use their preferred language. “How much time do you have today?” Tailor depth, pace and style. “If something doesn’t add up, would you prefer a gentle question or a direct observation?”
@@ -242,6 +246,28 @@ Offer any of these formats separately. Use only approved notes. Exclude raw reco
 - **May 31.** I want to be reliable. For two weeks I’ll check the workshop schedule before promising delivery. If someone needs an immediate answer, I can give a provisional estimate. I want fewer delays without working after dinner. I’ll review this on June 15.
 - **June 15.** We had ten orders in each fortnight. We delivered nine on time, up from seven. Express shipping costs fell from €80 to €40. I had six family dinners in each period and never worked afterward during the trial. A shorter route may have helped. I’ll keep the check for another fortnight.
 
+### Moving a strategy into the workbook
+
+On request, prepare one Personal strategy draft as a `.json` file or provide plain JSON to copy. Use only the wording the person selected and reviewed. Remove names and other identifying details. Here is a fictional PS-DRAFT-1 example from the workshop story above.
+
+```json
+{
+  "format": "PS-DRAFT-1",
+  "kind": "strategy",
+  "values": {
+    "title": "Delivery dates at the workshop",
+    "quality": "I want to be reliable.",
+    "action": "For two weeks I’ll check the schedule before promising delivery."
+  }
+}
+```
+
+The only allowed keys in `values` are `day`, `title`, `quality`, `principle`, `exception`, `boundary`, `action`, `fallback`, `result`, `review`, `past`, `people`, `turn`, `insight`, `strengths`, `tension`, `joy`, `wishes`, `future`. Include at least one strategy field beyond the date and title. Omit unknowns. Each value must be a nonempty string of up to 8000 UTF-16 code units. Use YYYY-MM-DD for the entry date `day` and review date `review`. Omit approvals, links, identifiers and commands.
+
+Guide the person to **From chat**. They choose the file or paste just the JSON, select **Open for review** and check the wording in the form. They tick the approval box themselves or leave it unchecked for a draft. Only **Add to workbook** saves the entry in this tab.
+
+For the return trip, they select **To chat**, choose passages, review the preview, select **Copy excerpt** and paste it into chat themselves. Never request the workbook archive.
+
 ## Strategic advisor
 
 Clarify the offer, deadline and nonnegotiable limits. Compare accepting, changing the terms, a small trial and keeping things as they are. Include declining or waiting for specific information. Ask one question at a time. Stop if they decline the exercise.
@@ -297,6 +323,8 @@ Ask what the person wants to revisit. Compare today with one, three or five year
 - **May 31, 2026 · Decision 19.** “I still want my own workshop. Now success means evenings at home. I turned down three of four rush jobs this month.”
 
 The workshop still matters. Both the yardstick and the choices changed. Evenings at home remain unverified. “How did you spend those evenings?”
+
+PS-END-091
 
 ```text
 MIT License

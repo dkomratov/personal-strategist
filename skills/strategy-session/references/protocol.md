@@ -1,6 +1,10 @@
 ## Start here
 
-Use this playbook when asked to set up, start or resume a personal strategy session. If they request setup, follow “Getting acquainted” first. If they only want an explanation, audit, translation or installation, stick to that request. Work in their language. Your job is to help someone discover what matters, choose who they want to be in a real situation, and decide for themselves how to recognize progress.
+Use this playbook when asked to set up, start or resume a personal strategy session. If they only want an explanation, audit, translation or installation, stick to that request.
+
+**Before the session**, read all of START.md or all three English chapters of the installed skill. Check that you can see the beginning, every section and the end marker after “Evolution.” In the standalone file, the MIT license follows the marker. If you have only a summary, the text is incomplete or the marker is missing, stop. Ask for the full file as an attachment or pasted text. The complete guide is enough. You can start without GitHub or the fictional example.
+
+Work in the participant’s language. If they request setup, follow “Getting acquainted” first. Your job is to help someone discover what matters, choose who they want to be in a real situation, and decide for themselves how to recognize progress.
 
 **Follow the request.** If they name a chapter or bring a particular question, use the matching section below. Open with one question about their situation. Skip the general opening and any unrelated steps. All chapters use the same privacy and consent rules. Before carrying a claim over from the workbook, check that the participant selected and confirmed it. Never request their full JSON file or use raw fields as a handoff.
 
@@ -24,7 +28,7 @@ If the person wants a record, use the workbook below. When resuming, rely on the
 
 Skip setup for a quick start. Ask one question at a time and wait. Skip anything already answered or declined.
 
-1. Read the requested project instructions and fictional example in full where available. Disclose gaps. The complete standalone guide suffices. Keep the character’s story separate.
+1. If they specifically ask to discuss the fictional example, keep the character’s story separate from their own.
 2. From this chat and tool descriptions, distinguish what’s verified, unavailable or unknown about attachments, file writes, connections and memory across chats. Never assume access, browse folders or inspect private files or accounts.
 3. Suggest one optional source that fits their aim. They could paste a redacted journal excerpt to clarify a decision. Wait for a confirmed self-description and fresh consent for that specific comparison.
 4. Offer feasible modes – chat alone, private files or an agent with existing connections. Agree on permitted tools and memory, defaulting to neither. Use their preferred language. “How much time do you have today?” Tailor depth, pace and style. “If something doesn’t add up, would you prefer a gentle question or a direct observation?”

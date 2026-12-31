@@ -24,9 +24,14 @@ def bundle():
         if len(blocks) != 2:
             raise ValueError("Expected a setup and a quick prompt for each language")
         prompts.append(blocks)
-    parts = {"PROMPTS": json.dumps(prompts, ensure_ascii=False).replace("<", "\\u003c"),
-             "LAUNCH": source("studio/launch.js"), "VERSION": version, "STYLE": source("studio/style.css") + "\n" + source("studio/map.css"),
-             "CHAPTERS": "\n".join(code), "RUNTIME": source("studio/map.js") + "\n" + source("studio/runtime.js")}
+    parts = {
+        "PROMPTS": json.dumps(prompts, ensure_ascii=False).replace("<", "\\u003c"),
+        "LAUNCH": source("studio/launch.js"),
+        "VERSION": version,
+        "STYLE": "\n".join(source(f"studio/{name}.css") for name in ("style", "map", "exchange")),
+        "CHAPTERS": "\n".join(code),
+        "RUNTIME": "\n".join(source(f"studio/{name}.js") for name in ("map", "exchange", "runtime")),
+    }
     page = source("studio/page.html")
     for key, content in parts.items():
         if not content or re.search(r"</(?:style|script)\b", content, re.I):

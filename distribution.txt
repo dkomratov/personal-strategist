@@ -37,6 +37,8 @@ studio/chapters/06.js
 studio/chapters/07.js
 studio/chapters/08.js
 studio/chapters/09.js
+studio/exchange.css
+studio/exchange.js
 studio/launch.js
 studio/map.css
 studio/map.js
@@ -44,6 +46,7 @@ studio/page.html
 studio/runtime.js
 studio/style.css
 tests/browser.cjs
+tests/exchange.cjs
 tests/journey.cjs
 tests/modes/02.cjs
 tests/modes/03.cjs
@@ -53,6 +56,7 @@ tests/modes/06.cjs
 tests/modes/07.cjs
 tests/modes/08.cjs
 tests/modes/09.cjs
+tests/notes.cjs
 tests/run.cjs
 tests/test_distribution.py
 tests/test_setup.py
