@@ -53,6 +53,8 @@ async function run(browser, locale, width){
     assert.equal(await page.locator('img').count(),0)
     assert.equal(await page.locator('#history button').count(),++total)
     await fits()
+    if(process.env.SCREEN && chapter>=5 && width===1280)
+      await page.screenshot({path:process.env.SCREEN+'result-'+chapter+'.png'})
     if(after) await after({assert,page,download,locale,width})
   }
   assert.equal(fixture.at(-1)[0],count+1)
@@ -69,6 +71,15 @@ async function run(browser, locale, width){
   await second.setInputFiles('#file',file)
   await second.locator('#history button').first().waitFor({timeout:3000})
   assert.equal(await second.locator('#history button').count(),total)
+  // A legacy workbook can contain just the first chapter. Opening it must
+  // neither require new fields nor change the active tab on a cancelled import.
+  const old=JSON.parse(saved)
+  old.records.length=1
+  const legacy={...file,buffer:Buffer.from(JSON.stringify(old))}
+  const cancel=second.waitForEvent('dialog').then(d=>d.dismiss())
+  await second.setInputFiles('#file',legacy)
+  await cancel
+  assert.equal(await second.locator('#history button').count(),total)
   const broken=JSON.parse(saved)
   broken.records[0].values.day='2026-02-30'
   await second.setInputFiles('#file',{...file,buffer:Buffer.from(JSON.stringify(broken))})
@@ -78,6 +89,12 @@ async function run(browser, locale, width){
   for(let i=0;i<total;i++) await second.locator('#history button').nth(i).click()
   assert.equal(await second.locator('img').count(),0)
   assert.deepEqual(await download(second.locator('#export')),saved)
+  const accept=second.waitForEvent('dialog').then(d=>d.accept())
+  await second.setInputFiles('#file',legacy)
+  await accept
+  await second.waitForFunction(()=>document.querySelectorAll('#history button').length===1)
+  assert.equal(await second.locator('#title').textContent(),old.records[0].values.title)
+  assert.deepEqual(JSON.parse(await download(second.locator('#export'))),old)
   assert.deepEqual(issues,[])
   await context.close()
   console.log(locale,width,'px ·',total,'entries · offline roundtrip OK')

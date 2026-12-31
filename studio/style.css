@@ -207,3 +207,8 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 
 .launch-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:0 1rem; }
 .launch-options .field { margin:1rem 0 0; }
+
+#output meter { display:block; height:1.5rem; width:100%; margin-bottom:.7rem; }
+#output meter::-webkit-meter-bar { background:#ebe4d5; border:none; }
+#output meter::-webkit-meter-optimum-value { background:var(--teal); }
+#output meter::-webkit-meter-suboptimum-value { background:#b4551e; }

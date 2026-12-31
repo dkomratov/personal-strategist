@@ -143,6 +143,7 @@ function buildForm(draft) {
     } else if(type==='check') el.type='checkbox';
     else if(type==='date') el.type='date';
     else el.maxLength=type==='text'?8000:240;
+    if(active.id==='future' && ['available','hours'].includes(key)) el.inputMode='decimal';
     el.required=!!required; el.id=cap.htmlFor; el.name=key;
     if(type==='check') el.checked=!!draft?.[key];
     else el.value=draft?.[key]??(key==='day'?today():'');

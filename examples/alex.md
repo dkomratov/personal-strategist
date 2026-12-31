@@ -1,6 +1,6 @@
 # Alex and the second traffic light
 
-*Personal Strategist v0.1.0 · A fictional example. All people, conversations, records, amounts and outcomes are invented.*
+*Personal Strategist · A fictional example. All people, conversations, records, amounts and outcomes are invented.*
 
 Alex is 42, has two children and owns a six-person workshop restoring wooden windows. Here are excerpts from the interview, the note Alex takes to a new chat, and the short book he keeps.
 
@@ -127,3 +127,17 @@ I missed one Thursday in the first fortnight. I also learned that my team could 
 A week later Alex adds a line to his book.
 
 > Three o'clock works for them. I spent the first visit checking every sill.
+
+## October · Three Thursdays five years from now
+
+**Guide**  Imagine it's half past three. You open the workshop door. What do you see?
+
+**Alex**  In the first version, we have two shops. The work schedule is up on the wall. Two crew leads disagree about deadlines, and I'm deciding who gets the drying room. I like being able to take on a whole building. I'm on my feet all day and I can't remember the last time I held a plane.
+
+In the second, I work alone. There's a carved frame on the bench. I spent three hours fitting a patch and now you can't find it. I'm smiling. But the next customer is already waiting in the hall, and I'll have to write the estimate tonight.
+
+In the third, there's an apprentice beside me. He found the rot under the paint before we quoted the job. That's the part I want. I tend to take the tools out of people's hands when they struggle, though.
+
+**Guide**  Which moment from those three Thursdays could you try now?
+
+**Alex**  I've got two spare hours. I need ninety minutes for my order and an hour to teach. That won't fit. On Thursday we'll spend half an hour on an old sash from storage. I'll ask two questions and leave the tool in his hands. I'll ask what he noticed on his own and when I got in the way.

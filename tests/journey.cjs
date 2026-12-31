@@ -20,4 +20,18 @@ module.exports = [
       assert.match(text,/I still wanted to sing/)
       assert.match(text,/Perhaps the timing mattered/)
     }],
+  [5, {title:'Choir tour',scene:'Work, then rehearsal with friends.',resources:'Travel and rest',
+    cost:'Two evenings away',available:'7',hours:'6.5'}],
+  [5, {title:'Home studio',scene:'After breakfast I record at home.',resources:'A quiet room',
+    cost:'Less time with friends',available:'4',hours:'3'}],
+  [5, {title:'Morning choir',scene:'I sing before work and record after lunch.',resources:'A room near work',
+    cost:'One slow morning',available:'5',hours:'4,5',first:'r5',second:'r6',mix:'One rehearsal and one recording.',
+    trial:'Try one morning. Check energy at noon. Return to the old routine.',brief:true},
+    async ({assert,page,locale})=>{
+      const meters=page.locator('#output meter')
+      assert.deepEqual(await meters.evaluateAll(nodes=>nodes.map(m=>m.value)),[5,4.5,6.5,3])
+      const text=await page.locator('#output').innerText()
+      assert.ok(text.includes(locale.startsWith('ru')?'не хватает 1,5 ч':'short by 1.5 h'))
+      assert.ok(text.includes('One rehearsal and one recording.'))
+    }],
 ]

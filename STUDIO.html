@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
-<title>Personal Strategist · 0.4.0</title>
+<title>Personal Strategist · 0.5.0</title>
 <style>
 :root {
   color-scheme: light;
@@ -215,6 +215,11 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 
 .launch-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap:0 1rem; }
 .launch-options .field { margin:1rem 0 0; }
+
+#output meter { display:block; height:1.5rem; width:100%; margin-bottom:.7rem; }
+#output meter::-webkit-meter-bar { background:#ebe4d5; border:none; }
+#output meter::-webkit-meter-optimum-value { background:var(--teal); }
+#output meter::-webkit-meter-suboptimum-value { background:#b4551e; }
 </style>
 </head>
 <body>
@@ -226,7 +231,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 <path d="M1 30L19 20L26 25L35 21L47 30Z" fill="#082f45"/>
 <path d="M14 32Q22 30 23 27T31 24" stroke="#ffe69b" fill="none" stroke-width="2"/>
 </svg>
-<span>Personal Strategist</span><small>v0.4.0</small>
+<span>Personal Strategist</span><small>v0.5.0</small>
 </div>
 <div class="actions">
 <button id="load" type="button"></button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -541,6 +546,98 @@ register({
   }
 })
 }
+{
+register({
+  id: 'future',
+  label: ['Future architect', 'Архитектор будущего'],
+  hint: [
+    'Describe one ordinary day in a possible future. Compare up to two earlier scenarios against the same weekly limit. To try a combination, enter the hours for your new version.',
+    'Опиши один обычный день в возможном будущем. До двух прежних сценариев можно сравнить при том же запасе времени. Если объединяешь идеи, укажи часы для нового варианта.'
+  ],
+  fields: [
+    ['scene', ['From morning to evening. Who is with me?', 'С утра до вечера. Кто рядом?'], 'text', true],
+    ['resources', ['Energy, money and support I need', 'Какие силы, деньги и поддержка нужны'], 'line', true],
+    ['cost', ['What would I give up?', 'От чего придется отказаться?'], 'line', true],
+    ['available', ['Hours free each week after commitments', 'Свободные часы в неделю после обязательных дел'], 'line', true],
+    ['hours', ['Hours this scenario needs each week', 'Сколько часов в неделю требует сценарий'], 'line', true],
+    ['first', ['Compare with a scenario', 'Сравнить со сценарием'], 'ref:future', false],
+    ['second', ['Add another comparison', 'Добавить еще один сценарий'], 'ref:future', false],
+    ['mix', ['Which parts would I combine?', 'Что я хочу совместить?'], 'line', false],
+    ['trial', ['Small test, sign it helped and way back', 'Маленькая проба, признак пользы и способ вернуться'], 'text', false],
+    ['brief', ['Suggest a visual brief', 'Предложить описание для иллюстрации'], 'check', false]
+  ],
+  validate(v, prior, t) {
+    if ([v.available, v.hours].some(s => !/^\d{1,3}([.,]\d{1,2})?$/.test(s) || Number(s.replace(',','.')) > 168)) {
+      return t('Use 0 to 168 hours with up to two decimal places, such as 3.25.', 'Укажи от 0 до 168 часов, до двух знаков после запятой, например 3,25.')
+    }
+    if (v.first && v.first === v.second) return t('Choose different scenarios.', 'Выбери разные сценарии.')
+    const options = [v, ...[v.first,v.second].filter(Boolean).map(id=>prior.find(r=>r.id===id && r.kind==='future')?.values)]
+    const key = x => JSON.stringify([x.scene,x.resources,x.cost,x.mix,Number(x.hours.replace(',','.'))])
+    if (options.includes(undefined) || new Set(options.map(key)).size!==options.length)
+      return t('Choose distinct scenarios. Check for copies.', 'Выбери разные сценарии. Проверь, нет ли копий.')
+    return ''
+  },
+  budget(v, prior, t) {
+    const hours = s => Math.round(Number(s.replace(',','.')) * 100)
+    const fmt = n => String(n / 100).replace('.',t('.',',')) + t(' h',' ч')
+    const free = hours(v.available)
+    const selected = [v.first,v.second].filter(Boolean).map(id => prior.find(r => r.kind === 'future' && r.id === id).values)
+    const rows = [v, ...selected].map(x => {
+      const need = hours(x.hours)
+      const balance = need > free ? t('short by ', 'не хватает ') + fmt(need - free)
+        : need < free ? t('left over · ', 'остается ') + fmt(free - need)
+        : t('no time left over', 'без запаса')
+      return {x, need, balance}
+    })
+    return {free, fmt, rows}
+  },
+  analyze(v, prior, t) {
+    const {free, fmt, rows} = this.budget(v,prior,t)
+    const out = [[t('Weekly time available', 'Свободное время в неделю'), fmt(free) +
+      t(' for each option, considered separately.', ' для каждого варианта по отдельности.')]]
+    for (const {x,need,balance} of rows) out.push([x.title, [
+      x.scene, t('Resources · ', 'Ресурсы · ') + x.resources, t('Cost · ', 'Цена · ') + x.cost,
+      t('Needed per week · ', 'Нужно в неделю · ') + fmt(need) + ' · ' + balance
+    ].join('\n')])
+    out.push([t('Check the actual time slot', 'Проверка расписания'),
+      t('A weekly total cannot tell you if the time is free when you need it. Name a day, a start and end time, and check who else must be available.',
+        'Сумма часов за неделю не показывает, свободно ли нужное время. Назови день, начало и конец пробы. Проверь, кто еще должен быть свободен в этот момент.')])
+    if (v.mix) out.push([t('My combination', 'Мое сочетание'), v.mix])
+    else if (rows.length > 1) out.push([t('A possible combination', 'Возможное сочетание'),
+      t('Pick a detail from each day. What would it replace? Estimate the new weekly hours without counting shared activities twice.',
+        'Выбери по одной детали из каждого дня. Что они заменят? Оцени часы на неделю, учитывая общие занятия один раз.')])
+    out.push([t('Question for my future self', 'Вопрос себе из будущего'), rows[0].need > free
+      ? t('What did you stop doing to make this day possible?', 'От чего пришлось отказаться, чтобы такой день стал возможен?')
+      : t('After a year of days like this, which part still gives you energy?', 'После года таких дней что по-прежнему дает тебе силы?')])
+    out.push([t('Reversible trial', 'Обратимая проба'), v.trial ||
+      t('Replace one optional activity with a small part of this day once. Check your energy afterward, then return to your usual routine.',
+        'Один раз замени необязательное дело одной деталью этого дня. Заметь, сколько сил останется, и вернись к обычному распорядку.')])
+    if (v.brief) out.push([t('Visual brief', 'Описание для иллюстрации'),
+      t('Draw three scenes from this day, morning, afternoon and evening. Show the pace through light and movement. Leave out names and identifying details.',
+        'Изобрази три сцены из этого дня – утро, день и вечер. Передай темп через свет и движение. Опусти имена и узнаваемые детали.')])
+    return out
+  },
+  visual(root, v, prior, t, make) {
+    const {free, fmt, rows} = this.budget(v,prior,t)
+    const max = Math.max(100,free,...rows.map(r=>r.need))
+    root.append(make('h3',t('Weekly hours on one scale', 'Часы в неделю на одной шкале')))
+    const bar = (title, n) => {
+      const label = title + ' · ' + fmt(n)
+      const meter = make('meter')
+      meter.max = max / 100
+      meter.value = n / 100
+      meter.high = free / 100
+      meter.optimum = 0
+      meter.style.width = '100%'
+      meter.setAttribute('aria-label', title)
+      meter.setAttribute('aria-valuetext', fmt(n))
+      root.append(make('p',label),meter)
+    }
+    bar(t('Available', 'Доступно'),free)
+    for (const {x,need} of rows) bar(x.title,need)
+  }
+})
+}
 const prompts = [["Be my personal\nstrategist. Help me\ndecide who I want to be\nand set goals to match.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Read AGENTS.md,\n   all of START.md and\n   the fictional example\n   in examples/alex.md.\n\n2. Check your tools and\n   connections. Don't read\n   my private files yet.\n\n3. Suggest useful records\n   and how to share them.\n   Wait until I confirm\n   my self-description\n   and give permission\n   before reviewing them.\n\n4. Set up the assistant\n   to fit my needs within\n   this chat's limits.\n\n5. Agree with me on where\n   to save private notes.\n   Preserve old notes.\n   If memory is missing,\n   give me a handoff for\n   a new chat.\n\n6. Plan our sessions at\n   a pace that suits me.\n\n7. Verify the setup.\n   Tell me what works,\n   what's missing and how\n   to resume tomorrow.\n\nDo what you can yourself.\nIf you need my help,\nguide me step by step.\n\nStart our first session\nin English. Ask one\nquestion at a time and\nwait for my reply.", "Run a personal strategy\nsession with me using\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nRead START.md in full.\nTell me if you can't.\n\nBegin with a short chat\nin English. Ask one\nquestion at a time and\nwait for my reply.\nUse this chat only."], ["Стань моим личным\nстратегом. Помоги понять,\nкаким я хочу стать, и\nвыбрать цели в жизни.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Изучи AGENTS.md,\n   весь START.ru.md\n   и вымышленный пример\n   examples/alex.ru.md.\n\n2. Проверь доступные\n   инструменты и сервисы.\n   Личные файлы не читай.\n\n3. Подскажи, какие записи\n   помогут и как ими\n   поделиться. Изучай их\n   только после сверки\n   моего рассказа о себе\n   и с моего согласия.\n\n4. Настрой агента под мои\n   задачи с учетом того,\n   что позволяет чат.\n\n5. Согласуй со мной место\n   для личных итогов.\n   Не затирай мои записи.\n   Если нет памяти, дай\n   текст для переноса\n   в новый чат.\n\n6. Составь программу\n   встреч в моем темпе.\n\n7. Проверь настройку.\n   Расскажи, что работает,\n   чего не хватает и как\n   продолжить завтра.\n\nЧто можешь, сделай сам.\nЕсли нужна моя помощь,\nобъясни все по шагам.\n\nНачни первую встречу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.", "Проведи со мной\nличную стратсессию по\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nПрочитай START.ru.md\nцеликом. Если не можешь,\nскажи мне об этом.\n\nНачни короткую беседу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.\nТолько в этом чате."]];
 function launch(root, t, make, button, prompts) {
   root.replaceChildren(make('summary', t('Start with your AI assistant', 'Начать с AI-ассистентом')));
@@ -747,6 +844,7 @@ function buildForm(draft) {
     } else if(type==='check') el.type='checkbox';
     else if(type==='date') el.type='date';
     else el.maxLength=type==='text'?8000:240;
+    if(active.id==='future' && ['available','hours'].includes(key)) el.inputMode='decimal';
     el.required=!!required; el.id=cap.htmlFor; el.name=key;
     if(type==='check') el.checked=!!draft?.[key];
     else el.value=draft?.[key]??(key==='day'?today():'');

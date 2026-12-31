@@ -88,7 +88,7 @@ Use this chat only.
 
 **Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
 
-## What you can do · 0.4.0
+## What you can do · 0.5.0
 
 After the first message, name a chapter or describe your situation. Start anywhere. Try one of these questions.
 
@@ -103,6 +103,10 @@ After the first message, name a chapter or describe your situation. Start anywhe
 **Mirror** · Explore a possible mismatch, test another explanation and correct or reject the interpretation.
 
 > I want my evenings back, yet I take on new projects. Help me examine why.
+
+**Future architect** · Compare ordinary days in different futures, the cost of each and a small reversible trial.
+
+> Compare an ordinary Tuesday three years from now as a manager and as a craftsperson.
 
 ### A workbook for the time between conversations
 
@@ -175,6 +179,6 @@ You get an English `START.md` and a private place for your `HANDOFF.md`. The uti
 
 ## About this release
 
-Version 0.4.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
+Version 0.5.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
 
 [Product specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)
