@@ -8,14 +8,85 @@ Personal Strategist gives your own AI assistant a way to interview you about tha
 
 ![A mountain trail connecting three questions. Who am I? Who do I want to be? What will I try?](assets/route.svg)
 
-## Send this to your assistant
+## Set up your personal strategist
+
+**Recommended for ongoing sessions.** Copy this message into a private chat. Your assistant will check what it can do and help you decide how to save your progress. To try an interview right away, skip to [Quick start](#quick-start).
 
 ```text
-Run a personal strategy session with me using https://github.com/dkomratov/personal-strategist
-Read START.md in full. Begin with a short conversation in English. Ask one question at a time and wait for my answer. For now, use this chat only. Tell me if you cannot read the file.
+Be my personal
+strategist. Help me
+decide who I want to be
+and set goals to match.
+
+https://github.com/dkomratov/personal-strategist
+
+1. Read AGENTS.md,
+   all of START.md and
+   the fictional example
+   in examples/alex.md.
+
+2. Check your tools and
+   connections. Don't read
+   my private files yet.
+
+3. Suggest useful records
+   and how to share them.
+   Wait until I confirm
+   my self-description
+   and give permission
+   before reviewing them.
+
+4. Set up the assistant
+   to fit my needs within
+   this chat's limits.
+
+5. Agree with me on where
+   to save private notes.
+   Preserve old notes.
+   If memory is missing,
+   give me a handoff for
+   a new chat.
+
+6. Plan our sessions at
+   a pace that suits me.
+
+7. Verify the setup.
+   Tell me what works,
+   what's missing and how
+   to resume tomorrow.
+
+Do what you can yourself.
+If you need my help,
+guide me step by step.
+
+Start our first session
+in English. Ask one
+question at a time and
+wait for my reply.
 ```
 
-**Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs. No install, diary or calendar connection required.
+## Quick start
+
+**Have 10–15 minutes?** Copy just this prompt. No installation or access to personal records needed.
+
+```text
+Run a personal strategy
+session with me using
+Personal Strategist.
+
+https://github.com/dkomratov/personal-strategist
+
+Read START.md in full.
+Tell me if you can't.
+
+Begin with a short chat
+in English. Ask one
+question at a time and
+wait for my reply.
+Use this chat only.
+```
+
+**Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
 
 ## What a conversation feels like
 
@@ -63,14 +134,7 @@ This project operates no backend, analytics or account connections. Your assista
 
 **Keep personal material private.** Use a private chat and check your provider's data practices. Leave out passwords, other people's messages and complete archives. Keep personal notes out of the repository, public issues and bug reports. This is a reflection and planning tool. It cannot replace professional care.
 
-## Set it up for reuse
-
-If your assistant has file tools, try this separate request.
-
-```text
-Set up Personal Strategist for me in English from https://github.com/dkomratov/personal-strategist
-Read AGENTS.md. Check your capabilities without browsing my personal files. Recommend a setup and confirm where private notes should go. Preserve existing data. Verify the setup and explain how I can resume tomorrow.
-```
+## Manual setup
 
 - **Chat.** Use the [single file](START.md). You can also supply it as project instructions if your host's limits allow.
 - **Skill-aware assistant.** Copy the entire [strategy-session folder](skills/strategy-session), including its references. Registration depends on your host.
