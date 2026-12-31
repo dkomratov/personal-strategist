@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+.env.*
+*.key
+*.pem
+HANDOFF*.md
+private/
+notes/
+sessions/
+workspace/
+*.ics
+*.sqlite*
+*.zip

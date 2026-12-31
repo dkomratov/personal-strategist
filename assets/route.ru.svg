@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="title desc" xml:lang="ru">
+  <title id="title">Три вопроса для личной стратегии</title>
+  <desc id="desc">На рассвете золотая тропа поднимается в гору. Слева направо расположены три вопроса. Кто я? Кем хочу стать? Что попробую?</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff8e7"/>
+      <stop offset=".64" stop-color="#ffdfaf"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ef5e39"/>
+      <stop offset="1" stop-color="#ffaf49"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1200V400H0Z"/>
+
+  <!-- Sun, cirrus and a flight of swifts -->
+  <circle cx="773" cy="189" r="83" fill="url(#sun)"/>
+  <path fill="#fff6db" d="M0 75Q63 65 137 73L0 80ZM80 88Q146 80 226 85L80 90ZM632 160L748 153L721 159ZM808 132L909 126L846 132Z"/>
+  <path fill="#234659" transform="translate(-80 -5)" d="M230 61Q243 55 253 66Q259 53 280 51Q261 57 255 74Q246 63 230 61ZM306 91Q313 83 323 87Q326 77 340 73Q329 80 326 93Q316 87 306 91ZM301 38Q310 36 316 43Q321 35 331 35Q322 39 316 49Q311 42 301 38Z"/>
+
+  <!-- Receding ridges -->
+  <path fill="#edb487" d="M0 178L87 221L136 212L206 234L301 187L326 192L393 167L432 185L489 173L511 181L550 172L606 187L654 164L730 186L765 183L800 194L894 140L922 148L1025 105L1105 151L1200 112V400H0Z"/>
+  <path fill="#a1b5ad" d="M0 193L51 187L111 214L147 219L194 242L260 209L284 207L346 162L367 165L386 152L412 173L470 190L533 214L600 180L630 185L657 174L699 197L748 207L821 174L872 139L901 152L976 120L993 125L1045 107L1133 151L1200 143V400H0Z"/>
+  <path fill="#69949a" d="M0 196L43 212L84 216L163 252L198 257L279 220L299 222L335 207L382 219L457 188L480 191L516 171L580 203L608 209L672 239L756 202L803 195L895 149L961 171L1010 141L1049 147L1141 93L1200 121V400H0Z"/>
+  <path fill="#376878" d="M0 247L62 233L118 240L204 283L276 260L314 254L369 227L422 213L510 249L585 211L649 226L693 218L721 223L835 175L874 181L919 163L1002 176L1106 127L1131 132L1200 98V400H0Z"/>
+  <path fill="#12394c" d="M0 218Q72 248 139 280T290 274T451 245Q563 225 688 248Q789 236 847 211T994 167Q1107 151 1200 189V400H0Z"/>
+
+  <!-- Strata on the near slope -->
+  <g fill="none" stroke="#255063" stroke-width="2">
+    <path d="M0 247C201 370 295 243 418 259S508 246 639 260M0 265C184 371 291 260 408 268Q439 269 468 276M0 282C173 377 278 277 383 276"/>
+    <path d="M1182 184Q1113 166 1019 178T842 228T691 266M1200 201Q1091 160 955 203T764 258M1200 215Q1077 174 940 219"/>
+    <path d="M150 390C261 397 302 350 455 343S666 400 819 318S1028 250 1200 284M167 401C286 404 326 359 462 354S672 410 825 329S1025 261 1200 299M262 404C351 367 420 364 479 365C605 367 678 420 832 340S1022 272 1200 314M309 404C392 376 430 375 487 377C606 380 688 431 839 351S1019 283 1200 329M365 404Q425 385 494 389C620 395 699 442 847 362S1016 294 1200 344"/>
+  </g>
+  <path fill="#092739" d="M0 325L70 351L120 364L215 400H0ZM795 400Q926 369 1030 315T1200 237V400Z"/>
+  <path fill="#092739" d="M12 345L33 306L22 310L37 283L29 286L42 260L55 286L48 284L63 314L53 310L74 354ZM63 357L80 328L72 330L85 307L79 309L91 286L102 309L97 307L110 332L102 329L121 370ZM1071 310L1090 281L1082 284L1097 255L1090 258L1102 233L1115 258L1109 256L1125 281L1114 278L1134 309ZM1113 285L1140 237L1127 242L1150 201L1140 204L1159 163L1177 204L1169 202L1190 241L1178 236L1200 282Z"/>
+
+  <!-- Three waypoints, read from left to right -->
+  <g fill="none" stroke-width="3">
+    <path stroke="#15394a" d="M172 173V254M508 136V222M981 91V151"/>
+    <path stroke="#ffdc7d" d="M172 254V318M508 222V291M981 151V214"/>
+  </g>
+  <path fill="none" stroke="#ffdc7d" stroke-width="7" d="M172 335C221 331 272 359 341 332S273 309 348 294S447 277 508 292S628 332 702 303C747 285 638 284 712 274S815 255 872 231S930 216 981 212"/>
+  <g fill="#ffdc7d" stroke="#12394c" stroke-width="5">
+    <circle cx="172" cy="335" r="27"/>
+    <circle cx="508" cy="292" r="27"/>
+    <circle cx="981" cy="212" r="27"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="700" font-size="35" fill="#092739">
+    <text x="172" y="347">1</text>
+    <text x="508" y="304">2</text>
+    <text x="981" y="224">3</text>
+  </g>
+  <g text-anchor="middle" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-weight="700" font-size="46" fill="#092739">
+    <text x="172" y="149">Кто я?</text>
+    <text x="508" y="108">Кем хочу стать?</text>
+    <text x="981" y="66" font-size="43">Что попробую?</text>
+  </g>
+</svg>
