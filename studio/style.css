@@ -222,3 +222,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
   #sheet h1 { margin:6mm 0; font-size:22pt; color:var(--navy); }
   #sheet p { white-space:pre-wrap; font:11pt/1.35 var(--serif); }
 }
+
+.related { width:100%; }
+.related h3 { flex-basis:100%; margin:0; color:var(--teal); }
+.related button { font-size:.93rem; text-align:left; }

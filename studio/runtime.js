@@ -94,9 +94,10 @@ function menu() {
   if(!records.length) $('history').append(make('small',t('Your first entry will appear here.','Здесь появится первая запись.')));
   $('export').disabled=!records.length;
 }
-function valuesOf(form) {
+function valuesOf(form, preserve=false) {
   return Object.fromEntries(allFields(active).map(([key,,type])=>{
     const el=form.elements.namedItem(key);
+    if(el.disabled && !preserve) return [key,type==='check'?false:''];
     return [key,type==='check'?el.checked:el.value.trim()];
   }));
 }
@@ -132,6 +133,7 @@ function buildForm(draft) {
     let items=Array.isArray(type)?type:null;
     if(typeof type==='string' && type.startsWith('ref:')){
       items=records.filter(r=>r.kind===type.slice(4)
+        && (key!=='original'||!r.values.original)
         && (r.kind!=='strategy'||r.values.approved) && (r.kind!=='episode'||r.values.review)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
     }
     const el=make(items?'select':type==='text'?'textarea':'input');
@@ -153,6 +155,42 @@ function buildForm(draft) {
       cap.replaceChildren(el,make('span',cap.textContent)); box.append(cap);
     } else if(!items) box.append(cap,el);
     form.append(box);
+  }
+  if(active.id==='decision'){
+    const original=form.elements.namedItem('original');
+    const switchMode=()=>{
+      const revisiting=!!original.value;
+      for(const [key] of active.fields){
+        if(key==='original') continue;
+        const el=form.elements.namedItem(key);
+        const off=['actual','lesson'].includes(key)!==revisiting;
+        el.closest('.field').hidden=off;
+        el.disabled=off;
+      }
+      if(revisiting) set('lead',t('Record what happened. Your original expectations stay intact.',
+        'Запиши, что произошло. Прежние ожидания сохранятся в исходной записи.'));
+      else set('lead',t(...active.hint));
+    };
+    let last=original.value, actualFor=last;
+    original.addEventListener('change',()=>{
+      const target=original.value;
+      const field=key=>form.elements.namedItem(key);
+      if(target && actualFor && actualFor!==target){
+        if(['actual','lesson','title'].some(k=>field(k).value.trim()) &&
+            !confirm(t('Clear the title, outcome and lesson to review a different decision?',
+              'Очистить название, результат и урок, чтобы выбрать другое решение?'))){
+          original.value=last;
+          original.closest('.field').querySelector('small').textContent=last?original.selectedOptions[0].text:'';
+          return;
+        }
+        field('actual').value=''; field('lesson').value='';
+        field('title').value=records.find(r=>r.id===target).title;
+      }
+      if(target) actualFor=target;
+      last=target;
+      switchMode();
+    });
+    switchMode();
   }
   const submit=make('button',t('Add to workbook','Добавить в тетрадь'),'primary');
   submit.type='submit';
@@ -210,7 +248,27 @@ function show(r) {
     }));
     actions.prepend(group);
   }
+  if(r.kind==='decision' && !r.values.original){
+    actions.append(button(t('Record outcome','Записать результат'),()=>{
+      select(active,null,{day:today(),title:r.title,original:r.id});
+    },'outcome'));
+  }
   if(active.actions) active.actions(actions,r,earlier,t,button,download);
+  const links=make('div',undefined,'actions related');
+  const refers=(a,b)=>byKind(a.kind).fields.some(([key,,type])=>type==='ref:'+b.kind && a.values[key]===b.id);
+  for(const other of records){
+    if(other.kind==='strategy' && !other.values.approved) continue;
+    if(other.kind==='episode' && !other.values.review) continue;
+    if(!refers(r,other) && !refers(other,r)) continue;
+    const label=t(...byKind(other.kind).label)+' · '+other.day+' · '+other.title;
+    const link=button(label,()=>select(byKind(other.kind),other));
+    link.dataset.ref=other.id;
+    links.append(link);
+  }
+  if(links.childElementCount){
+    links.prepend(make('h3',t('Linked notes','Связанные записи')));
+    actions.append(links);
+  }
 }
 $('form').oninput=()=>{dirty=true; message('');};
 $('form').onsubmit=e=>{
@@ -218,6 +276,9 @@ $('form').onsubmit=e=>{
   const values=valuesOf($('form'));
   try { check(active,values,records); }
   catch(error){message(error.message||t('Check the fields.','Проверь заполнение полей.'));return;}
+  if([...$('form').elements].some(el=>el.disabled && el.value.trim())
+     && !confirm(t('This will discard text in the hidden fields of the other mode. Continue?',
+       'В скрытых полях другого режима есть текст. Продолжить без его сохранения?'))) return;
   const row={id:'r'+(records.reduce((n,r)=>Math.max(n,+r.id.slice(1)),0)+1),kind:active.id,values,day:values.day,title:values.title};
   if(records.length>=1000 || row.id.length>8 || new Blob([archive([...records,row])]).size>limit){
     message(t('Workbook full. Export before starting a new one.','Тетрадь заполнена. Сохрани ее перед началом новой.'));return;
@@ -249,7 +310,7 @@ $('file').onchange=async e=>{
   }
 };
 $('lang').onclick=()=>{
-  const draft=current?null:valuesOf($('form'));
+  const draft=current?null:valuesOf($('form'),true);
   language=t('ru','en'); render(draft);
 };
 function clearSheet(){

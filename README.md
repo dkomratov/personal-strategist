@@ -88,7 +88,7 @@ Use this chat only.
 
 **Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
 
-## What you can do · 0.6.0
+## What you can do · 0.7.0
 
 After the first message, name a chapter or describe your situation. Start anywhere. Try one of these questions.
 
@@ -112,6 +112,10 @@ After the first message, name a chapter or describe your situation. Start anywhe
 
 > Draft my strategy. Show how a quality I chose becomes a concrete action.
 
+**Strategic advisor** · Compare a choice with alternatives and the status quo, then revisit expectations alongside the actual outcome.
+
+> I have a partnership offer. Walk me through my options and what each would cost.
+
 ### A workbook for the time between conversations
 
 [Download STUDIO.html](https://github.com/dkomratov/personal-strategist/releases/latest/download/STUDIO.html) and open the file in a browser with JavaScript. If your phone only shows a preview, try a computer. Expand the first panel to pick a prompt and see instructions for your setup, or just use the one above.
@@ -127,6 +131,10 @@ After the first message, name a chapter or describe your situation. Start anywhe
 In **Personal strategy**, use only wording you have checked. Keep a draft and return via **My notes** → **New version**. Once you approve it, open the cards on the map. Choose a previous approved version to see changes.
 
 The controls below the map provide three text downloads and a printable strategy sheet. Check the print preview for longer entries. For your next chat, choose a question from the map and paste only the part you want to discuss.
+
+### How to revisit a decision
+
+In **Strategic advisor**, choose an approved strategy if you have one. Record the alternatives and your expectations. Once you know the outcome, open the original entry and select **Record outcome**. Follow the linked notes from a principle to a choice and its consequences.
 
 ## What a conversation feels like
 
@@ -189,6 +197,6 @@ You get an English `START.md` and a private place for your `HANDOFF.md`. The uti
 
 ## About this release
 
-Version 0.6.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
+Version 0.7.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
 
 [Product specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)

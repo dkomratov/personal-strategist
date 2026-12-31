@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'">
-<title>Personal Strategist · 0.6.0</title>
+<title>Personal Strategist · 0.7.0</title>
 <style>
 :root {
   color-scheme: light;
@@ -230,6 +230,10 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
   #sheet h1 { margin:6mm 0; font-size:22pt; color:var(--navy); }
   #sheet p { white-space:pre-wrap; font:11pt/1.35 var(--serif); }
 }
+
+.related { width:100%; }
+.related h3 { flex-basis:100%; margin:0; color:var(--teal); }
+.related button { font-size:.93rem; text-align:left; }
 .strategy-map {
   --rail: clamp(2.25rem, 6vw, 3.25rem);
   margin: 2rem 0;
@@ -329,7 +333,7 @@ h1, #output h2 { margin: 0; font: bold clamp(2rem, 4.8vw, 3.7rem)/1.08 var(--ser
 <path d="M1 30L19 20L26 25L35 21L47 30Z" fill="#082f45"/>
 <path d="M14 32Q22 30 23 27T31 24" stroke="#ffe69b" fill="none" stroke-width="2"/>
 </svg>
-<span>Personal Strategist</span><small>v0.6.0</small>
+<span>Personal Strategist</span><small>v0.7.0</small>
 </div>
 <div class="actions">
 <button id="load" type="button"></button><input type="file" id="file" accept=".json,application/json" hidden>
@@ -800,6 +804,95 @@ register({
   }
 })
 }
+{
+register({
+  id: 'decision',
+  label: ['Strategic advisor', 'Стратегический советник'],
+  hint: [
+    'Name the opportunity and your choice. Compare A, B and C on the points that matter. To revisit a choice, select the original decision and enter what happened.',
+    'Назови возможность и свой выбор. Сравни А, Б и В по важным для тебя пунктам. Чтобы вернуться к решению, выбери исходную запись и опиши, что произошло.'
+  ],
+  fields: [
+    ['original', ['Revisit a decision', 'Вернуться к решению'], 'ref:decision', false],
+    ['actual', ['What actually happened, including costs', 'Что произошло на деле и какой ценой'], 'text', false],
+    ['lesson', ['What I would keep or change', 'Что я оставлю или изменю'], 'text', false],
+    ['strategy', ['My confirmed strategy', 'Моя подтвержденная стратегия'], 'ref:strategy', false],
+    ['opportunity', ['A · The opportunity', 'А · Возможность'], 'line', false],
+    ['alternative', ['B · Another way', 'Б · Другой путь'], 'line', false],
+    ['statusQuo', ['C · What happens if nothing changes?', 'В · Что будет, если ничего не менять?'], 'line', false],
+    ['values', ['Values · What does each option protect?', 'Ценности · Что защищает каждый вариант?'], 'line', false],
+    ['identity', ['Identity · How would I act?', 'Личность · Как я буду себя проявлять?'], 'line', false],
+    ['time', ['Time · Where would the hours come from?', 'Время · Где взять нужные часы?'], 'line', false],
+    ['money', ['Money · Which costs can I bear?', 'Деньги · Какие расходы мне по силам?'], 'line', false],
+    ['relationships', ['Relationships · Who else is affected?', 'Отношения · Кого еще затронет выбор?'], 'line', false],
+    ['energy', ['Energy · How would I recover?', 'Энергия · Как я восстановлю силы?'], 'line', false],
+    ['foregone', ['Opportunity cost · What would I miss?', 'Упущенные возможности · Что я упущу?'], 'line', false],
+    ['reversal', ['Reversibility · What would it take to go back?', 'Обратимость · Что нужно для возврата?'], 'line', false],
+    ['future', ['Future · How would my ordinary day change?', 'Будущее · Как изменится мой обычный день?'], 'line', false],
+    ['assumptions', ['What I am assuming', 'Мои допущения'], 'text', false],
+    ['risk', ['Risk and when to stop', 'Риск и условие остановки'], 'line', false],
+    ['trial', ['Small reversible test', 'Маленькая обратимая проба'], 'line', false],
+    ['choice', ['My decision', 'Мое решение'], [
+      ['take','Choose A','Выбираю А'], ['other','Choose B','Выбираю Б'], ['keep','Keep things as they are','Оставляю все как есть'],
+      ['decline','Decline','Отказываюсь'], ['defer','Defer','Откладываю']
+    ], false],
+    ['expected', ['Expected result or condition for revisiting', 'Ожидаемый результат или условие возврата'], 'line', false],
+    ['review', ['Planned review date', 'Дата проверки по плану'], 'date', false]
+  ],
+  validate(v, prior, t) {
+    if (v.original) {
+      const row = prior.find(r=>r.kind==='decision' && r.id===v.original)
+      if (!row || row.values.original) return t('Select the original decision.', 'Выбери исходное решение.')
+      if (v.day < row.day) return t('The outcome cannot predate the decision.', 'Дата результата раньше даты решения.')
+      if (!v.actual?.trim()) return t('Describe what happened.', 'Опиши, что произошло на деле.')
+      if (this.fields.some(([key])=>!['original','actual','lesson'].includes(key) && v[key])) {
+        return t('Record a changed decision separately.', 'Измененное решение запиши отдельно.')
+      }
+      return ''
+    }
+    if (v.actual || v.lesson) return t('Select the decision to review.', 'Выбери решение для проверки.')
+    if (v.strategy && !prior.some(r=>r.kind==='strategy' && r.id===v.strategy && r.values.approved===true)) {
+      return t('Choose a confirmed strategy or leave it blank.', 'Выбери подтвержденную стратегию или пропусти ее.')
+    }
+    if (!v.opportunity?.trim() || !v.choice) return t('Name the opportunity and your decision.', 'Назови возможность и свое решение.')
+    if (v.choice==='other' && !v.alternative?.trim()) return t('Describe option B.', 'Опиши вариант Б.')
+    if (v.review && v.review < v.day) return t('Choose a review date on or after the decision.', 'Назначь проверку на день решения или позже.')
+    return ''
+  },
+  analyze(v, prior, t) {
+    const d = v.original ? prior.find(r=>r.id===v.original && r.kind==='decision').values : v
+    const label = key => t(...this.fields.find(f=>f[0]===key)[1])
+    const choice = this.fields.find(f=>f[0]==='choice')[2].find(option=>option[0]===d.choice)
+    const lines = keys => keys.filter(k=>d[k]).map(k=>label(k)+' · '+d[k]).join('\n')
+    const out = [[[d.day, v.original && d.title, t(...choice.slice(1))].filter(Boolean).join(' · '), [
+      t('A · ','А · ') + d.opportunity,
+      t('B · ','Б · ') + (d.alternative || t('Still open','Пока не определен')),
+      t('C · ','В · ') + (d.statusQuo || t('Keep things as they are','Оставить все как есть'))
+    ].join('\n')]]
+    if (!v.original) {
+      const s = prior.find(r=>r.id===d.strategy && r.kind==='strategy' && r.values.approved===true)?.values
+      if (s) out.push([t('My strategy','Моя стратегия') + ' · ' + s.title,
+        [s.quality,s.principle,s.exception,s.boundary,s.future].filter(Boolean).join('\n')])
+      const criteria = ['values','identity','time','money','relationships','energy','foregone','reversal','future']
+      const answered = lines(criteria)
+      const open = criteria.filter(key=>!d[key]).map(label)
+      if (answered) out.push([t('My comparison','Мое сравнение'),answered])
+      if (open.length) out.push([t('Still to consider','Что еще можно проверить'),open.join('\n')])
+    }
+    const assumptions = lines(['assumptions','risk','trial'])
+    if (assumptions) out.push([t('Before the decision','На момент решения'),assumptions])
+    out.push([t('Original expectation','Первоначальное ожидание'),[
+      d.expected || t('No prediction recorded.','Ожидание не записано.'),
+      d.review && label('review') + ' · ' + d.review
+    ].filter(Boolean).join('\n')])
+    if (v.original) {
+      out.push([v.day + ' · ' + t('Actual outcome','Фактический результат'),v.actual])
+      out.push([label('lesson'),v.lesson || t('What would I decide now, knowing this?', 'Что я теперь выберу с учетом этого опыта?')])
+    }
+    return out
+  }
+})
+}
 const prompts = [["Be my personal\nstrategist. Help me\ndecide who I want to be\nand set goals to match.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Read AGENTS.md,\n   all of START.md and\n   the fictional example\n   in examples/alex.md.\n\n2. Check your tools and\n   connections. Don't read\n   my private files yet.\n\n3. Suggest useful records\n   and how to share them.\n   Wait until I confirm\n   my self-description\n   and give permission\n   before reviewing them.\n\n4. Set up the assistant\n   to fit my needs within\n   this chat's limits.\n\n5. Agree with me on where\n   to save private notes.\n   Preserve old notes.\n   If memory is missing,\n   give me a handoff for\n   a new chat.\n\n6. Plan our sessions at\n   a pace that suits me.\n\n7. Verify the setup.\n   Tell me what works,\n   what's missing and how\n   to resume tomorrow.\n\nDo what you can yourself.\nIf you need my help,\nguide me step by step.\n\nStart our first session\nin English. Ask one\nquestion at a time and\nwait for my reply.", "Run a personal strategy\nsession with me using\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nRead START.md in full.\nTell me if you can't.\n\nBegin with a short chat\nin English. Ask one\nquestion at a time and\nwait for my reply.\nUse this chat only."], ["Стань моим личным\nстратегом. Помоги понять,\nкаким я хочу стать, и\nвыбрать цели в жизни.\n\nhttps://github.com/dkomratov/personal-strategist\n\n1. Изучи AGENTS.md,\n   весь START.ru.md\n   и вымышленный пример\n   examples/alex.ru.md.\n\n2. Проверь доступные\n   инструменты и сервисы.\n   Личные файлы не читай.\n\n3. Подскажи, какие записи\n   помогут и как ими\n   поделиться. Изучай их\n   только после сверки\n   моего рассказа о себе\n   и с моего согласия.\n\n4. Настрой агента под мои\n   задачи с учетом того,\n   что позволяет чат.\n\n5. Согласуй со мной место\n   для личных итогов.\n   Не затирай мои записи.\n   Если нет памяти, дай\n   текст для переноса\n   в новый чат.\n\n6. Составь программу\n   встреч в моем темпе.\n\n7. Проверь настройку.\n   Расскажи, что работает,\n   чего не хватает и как\n   продолжить завтра.\n\nЧто можешь, сделай сам.\nЕсли нужна моя помощь,\nобъясни все по шагам.\n\nНачни первую встречу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.", "Проведи со мной\nличную стратсессию по\nPersonal Strategist.\n\nhttps://github.com/dkomratov/personal-strategist\n\nПрочитай START.ru.md\nцеликом. Если не можешь,\nскажи мне об этом.\n\nНачни короткую беседу\nна русском. Задавай\nпо одному вопросу\nи жди моего ответа.\nТолько в этом чате."]];
 function launch(root, t, make, button, prompts) {
   root.replaceChildren(make('summary', t('Start with your AI assistant', 'Начать с AI-ассистентом')));
@@ -1026,9 +1119,10 @@ function menu() {
   if(!records.length) $('history').append(make('small',t('Your first entry will appear here.','Здесь появится первая запись.')));
   $('export').disabled=!records.length;
 }
-function valuesOf(form) {
+function valuesOf(form, preserve=false) {
   return Object.fromEntries(allFields(active).map(([key,,type])=>{
     const el=form.elements.namedItem(key);
+    if(el.disabled && !preserve) return [key,type==='check'?false:''];
     return [key,type==='check'?el.checked:el.value.trim()];
   }));
 }
@@ -1064,6 +1158,7 @@ function buildForm(draft) {
     let items=Array.isArray(type)?type:null;
     if(typeof type==='string' && type.startsWith('ref:')){
       items=records.filter(r=>r.kind===type.slice(4)
+        && (key!=='original'||!r.values.original)
         && (r.kind!=='strategy'||r.values.approved) && (r.kind!=='episode'||r.values.review)).map(r=>[r.id,r.id+' · '+r.day+' · '+r.title,r.id+' · '+r.day+' · '+r.title]);
     }
     const el=make(items?'select':type==='text'?'textarea':'input');
@@ -1085,6 +1180,42 @@ function buildForm(draft) {
       cap.replaceChildren(el,make('span',cap.textContent)); box.append(cap);
     } else if(!items) box.append(cap,el);
     form.append(box);
+  }
+  if(active.id==='decision'){
+    const original=form.elements.namedItem('original');
+    const switchMode=()=>{
+      const revisiting=!!original.value;
+      for(const [key] of active.fields){
+        if(key==='original') continue;
+        const el=form.elements.namedItem(key);
+        const off=['actual','lesson'].includes(key)!==revisiting;
+        el.closest('.field').hidden=off;
+        el.disabled=off;
+      }
+      if(revisiting) set('lead',t('Record what happened. Your original expectations stay intact.',
+        'Запиши, что произошло. Прежние ожидания сохранятся в исходной записи.'));
+      else set('lead',t(...active.hint));
+    };
+    let last=original.value, actualFor=last;
+    original.addEventListener('change',()=>{
+      const target=original.value;
+      const field=key=>form.elements.namedItem(key);
+      if(target && actualFor && actualFor!==target){
+        if(['actual','lesson','title'].some(k=>field(k).value.trim()) &&
+            !confirm(t('Clear the title, outcome and lesson to review a different decision?',
+              'Очистить название, результат и урок, чтобы выбрать другое решение?'))){
+          original.value=last;
+          original.closest('.field').querySelector('small').textContent=last?original.selectedOptions[0].text:'';
+          return;
+        }
+        field('actual').value=''; field('lesson').value='';
+        field('title').value=records.find(r=>r.id===target).title;
+      }
+      if(target) actualFor=target;
+      last=target;
+      switchMode();
+    });
+    switchMode();
   }
   const submit=make('button',t('Add to workbook','Добавить в тетрадь'),'primary');
   submit.type='submit';
@@ -1142,7 +1273,27 @@ function show(r) {
     }));
     actions.prepend(group);
   }
+  if(r.kind==='decision' && !r.values.original){
+    actions.append(button(t('Record outcome','Записать результат'),()=>{
+      select(active,null,{day:today(),title:r.title,original:r.id});
+    },'outcome'));
+  }
   if(active.actions) active.actions(actions,r,earlier,t,button,download);
+  const links=make('div',undefined,'actions related');
+  const refers=(a,b)=>byKind(a.kind).fields.some(([key,,type])=>type==='ref:'+b.kind && a.values[key]===b.id);
+  for(const other of records){
+    if(other.kind==='strategy' && !other.values.approved) continue;
+    if(other.kind==='episode' && !other.values.review) continue;
+    if(!refers(r,other) && !refers(other,r)) continue;
+    const label=t(...byKind(other.kind).label)+' · '+other.day+' · '+other.title;
+    const link=button(label,()=>select(byKind(other.kind),other));
+    link.dataset.ref=other.id;
+    links.append(link);
+  }
+  if(links.childElementCount){
+    links.prepend(make('h3',t('Linked notes','Связанные записи')));
+    actions.append(links);
+  }
 }
 $('form').oninput=()=>{dirty=true; message('');};
 $('form').onsubmit=e=>{
@@ -1150,6 +1301,9 @@ $('form').onsubmit=e=>{
   const values=valuesOf($('form'));
   try { check(active,values,records); }
   catch(error){message(error.message||t('Check the fields.','Проверь заполнение полей.'));return;}
+  if([...$('form').elements].some(el=>el.disabled && el.value.trim())
+     && !confirm(t('This will discard text in the hidden fields of the other mode. Continue?',
+       'В скрытых полях другого режима есть текст. Продолжить без его сохранения?'))) return;
   const row={id:'r'+(records.reduce((n,r)=>Math.max(n,+r.id.slice(1)),0)+1),kind:active.id,values,day:values.day,title:values.title};
   if(records.length>=1000 || row.id.length>8 || new Blob([archive([...records,row])]).size>limit){
     message(t('Workbook full. Export before starting a new one.','Тетрадь заполнена. Сохрани ее перед началом новой.'));return;
@@ -1181,7 +1335,7 @@ $('file').onchange=async e=>{
   }
 };
 $('lang').onclick=()=>{
-  const draft=current?null:valuesOf($('form'));
+  const draft=current?null:valuesOf($('form'),true);
   language=t('ru','en'); render(draft);
 };
 function clearSheet(){

@@ -54,4 +54,17 @@ module.exports = [
       }
       assert.doesNotMatch(text,/Music no longer mattered/)
     }],
+  [7, {title:'Tuesday rehearsal offer',strategy:'r8',opportunity:'Join the early choir.',alternative:'Record with a friend.',
+    statusQuo:'Keep practising alone.',time:'A takes an hour. B takes two. C is flexible.',
+    assumptions:'The bus will be on time.',risk:'Leave if the trip cuts into sleep.',trial:'Go once.',
+    choice:'take',expected:'I will be alert at work.',review:'2026-04-16'},async ({assert,page})=>{
+      const text=await page.locator('#output').innerText()
+      for(const line of ['I protect one morning for choir.','Record with a friend.','Keep practising alone.']) assert.ok(text.includes(line))
+    }],
+  [7, {title:'After rehearsal',day:'2026-04-16',original:'r9',actual:'The bus was late. I was tired until noon.',
+    lesson:'Try the later group.'},async ({assert,page})=>{
+      const text=await page.locator('#output').innerText()
+      for(const line of ['2026-04-02','2026-04-16','The bus will be on time.','I will be alert at work.',
+        'I was tired until noon.','Try the later group.']) assert.ok(text.includes(line),line)
+    }],
 ]

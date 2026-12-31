@@ -121,3 +121,28 @@ Offer any of these formats separately. Use only approved notes. Exclude raw reco
 
 - **May 31.** I want to be reliable. For two weeks I’ll check the workshop schedule before promising delivery. If someone needs an immediate answer, I can give a provisional estimate. I want fewer delays without working after dinner. I’ll review this on June 15.
 - **June 15.** We had ten orders in each fortnight. We delivered nine on time, up from seven. Express shipping costs fell from €80 to €40. I had six family dinners in each period and never worked afterward during the trial. A shorter route may have helped. I’ll keep the check for another fortnight.
+
+## Strategic advisor
+
+Clarify the offer, deadline and nonnegotiable limits. Compare accepting, changing the terms, a small trial and keeping things as they are. Include declining or waiting for specific information. Ask one question at a time. Stop if they decline the exercise.
+
+**Compare each option on the same terms.** Mark unknowns. Let the person decide which differences matter.
+
+1. Values – what would I protect or compromise?
+2. Identity – what kind of person would this help me become?
+3. Time – where would the hours come from?
+4. Money – what could I gain or lose?
+5. Relationships – who else would feel the change?
+6. Energy – how would I recover?
+7. Opportunity cost – what else would I give up?
+8. Reversibility – what would it take to exit?
+9. Future – does this fit the ordinary day I want?
+
+After confirming their self-description, ask permission to consult a specific past decision for this comparison. Check what differed then. Test the strongest objection to the preferred option. Ask what evidence would change their mind.
+
+**Decision log.** Date the choice or deferral. Record reasons, assumptions, expected outcome, risks, stopping conditions and review date. At review append actual results, surprises, a lesson and the next choice. Preserve the original forecast.
+
+**Fictional partnership offer**
+
+- **April 2.** A friend offered me a partnership in her design studio. Freelancing keeps Fridays free. I’ll try one joint project. I expect two new clients by May 2 if she handles sales. I’ll pause at the first Friday call.
+- **May 2.** One client signed. I paused after Friday’s call. I learned that clients needed me there to estimate the work. I’ll decline the partnership and stay freelance.

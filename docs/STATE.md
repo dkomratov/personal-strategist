@@ -1,12 +1,12 @@
-# Release status · 0.6.0
+# Release status · 0.7.0
 
 Обновлено: 2026-12-31
 
-[Release 0.6.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.6.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
+[Release 0.7.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.7.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
 
 ## Scope and validation
 
-Personal strategy · Turn approved words into a first-person book, principles, a strategy sheet and an interactive map.
+Strategic advisor · Compare a choice with alternatives and the status quo, then revisit expectations alongside the actual outcome.
 
 Every version includes English and Russian standalone guides, the same portable skill and an optional offline workbook. See [the original design](decisions/0001-portability.md). Personal notes stay outside the distribution. Check [the version history](https://github.com/dkomratov/personal-strategist/releases) for earlier features.
 
@@ -14,7 +14,7 @@ The checks use fictional data. They cover generated files, local links, installa
 
 ## Сейчас
 
-Версия 0.6.0 · Личная стратегия. Собери из согласованных формулировок книгу о себе, личные принципы, лист стратегии и интерактивную карту.
+Версия 0.7.0 · Стратегический советник. Разбери решение, альтернативы и вариант оставить все как есть. Позже сравни ожидания с реальностью.
 
 ## Сделано и проверено
 
