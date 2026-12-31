@@ -1,12 +1,12 @@
-# Release status · 0.3.0
+# Release status · 0.4.0
 
 Обновлено: 2026-12-31
 
-[Release 0.3.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.3.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
+[Release 0.4.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.4.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
 
 ## Scope and validation
 
-Life history · Trace turning points, check recurring themes against exceptions and keep sources separate from interpretation.
+Mirror · Explore a possible mismatch, test another explanation and correct or reject the interpretation.
 
 Every version includes English and Russian standalone guides, the same portable skill and an optional offline workbook. See [the original design](decisions/0001-portability.md). Personal notes stay outside the distribution. Check [the version history](https://github.com/dkomratov/personal-strategist/releases) for earlier features.
 
@@ -14,7 +14,7 @@ The checks use fictional data. They cover generated files, local links, installa
 
 ## Сейчас
 
-Версия 0.3.0 · Исследователь. Собери поворотные моменты, проверь повторяющиеся темы и найди исключения.
+Версия 0.4.0 · Зеркало. Проверь, где слова расходятся с поступками, и найди другое объяснение. Спорную версию можно отклонить.
 
 ## Сделано и проверено
 

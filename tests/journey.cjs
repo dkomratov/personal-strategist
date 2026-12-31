@@ -11,4 +11,13 @@ module.exports = [
       assert.ok(text.includes(locale.startsWith('ru')?'В двух периодах':'same theme in two periods'))
       assert.ok(text.includes('moved to mornings'))
     }],
+  [4, {pair:'time', tone:'partner', first:'Journal, spring 2021. I missed choir after taking extra shifts.',
+    second:'My recollection, autumn 2024. I kept the shifts and returned to morning rehearsals.',
+    idea:'Music no longer mattered.', alternative:'Perhaps the timing mattered.', response:'reject',
+    correction:'I still wanted to sing.', separate:true}, async ({assert,page,download})=>{
+      const text=(await download(page.locator('#tools button').nth(1))).toString()
+      assert.doesNotMatch(text,/Music no longer mattered/)
+      assert.match(text,/I still wanted to sing/)
+      assert.match(text,/Perhaps the timing mattered/)
+    }],
 ]
