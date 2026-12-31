@@ -1,10 +1,10 @@
 # Personal Strategist
 
-**[Читать по-русски](README.ru.md)** · [One-file edition](START.md) · [A complete example](examples/alex.md) · [MIT](LICENSE)
+**[Читать по-русски](README.ru.md)** · [One-file edition](START.md) · [A complete example](examples/alex.md) · [Download workbook](https://github.com/dkomratov/personal-strategist/releases/latest/download/STUDIO.html) · [MIT](LICENSE)
 
 Imagine reaching every goal you set this year. **Would you like the person you became along the way?**
 
-Personal Strategist gives your own AI assistant a way to interview you about that question. Start with a moment you care about. Find a quality you want to practice, decide where to make room for it, and try one small change. You can start with ten minutes and an empty chat.
+Personal Strategist gives your own AI assistant a way to interview you about that question. Start with a moment you care about. Find a quality you want to practice, decide where to make room for it, and try one small change. You can start with ten minutes and an empty chat. Over time you can build a strategy, test hard decisions against it and revisit how your priorities have changed.
 
 ![A mountain trail connecting three questions. Who am I? Who do I want to be? What will I try?](assets/route.svg)
 
@@ -88,7 +88,7 @@ Use this chat only.
 
 **Can't open GitHub in your chat?** [Open the plain text](https://raw.githubusercontent.com/dkomratov/personal-strategist/main/START.md). Attach the file or paste it in full into a private chat and ask to begin. It contains everything the facilitator needs.
 
-## What you can do · 0.8.0
+## What you can do · 0.9.0
 
 After the first message, name a chapter or describe your situation. Start anywhere. Try one of these questions.
 
@@ -120,6 +120,10 @@ After the first message, name a chapter or describe your situation. Start anywhe
 
 > Review my week with me. What deserves time next week?
 
+**Evolution** · Compare dated accounts in your own words. Separate what changed from what held steady and what remains unclear.
+
+> Compare my two accounts of a good life and check with me what has changed.
+
 ### A workbook for the time between conversations
 
 [Download STUDIO.html](https://github.com/dkomratov/personal-strategist/releases/latest/download/STUDIO.html) and open the file in a browser with JavaScript. If your phone only shows a preview, try a computer. Expand the first panel to pick a prompt and see instructions for your setup, or just use the one above.
@@ -134,6 +138,8 @@ After the first message, name a chapter or describe your situation. Start anywhe
 
 In **Personal strategy**, use only wording you have checked. Keep a draft and return via **My notes** → **New version**. Once you approve it, open the cards on the map. Choose a previous approved version to see changes.
 
+![A fictional strategy map. Alex connects being dependable to actions, evidence and a review date.](assets/map.png)
+
 The controls below the map provide three text downloads and a printable strategy sheet. Check the print preview for longer entries. For your next chat, choose a question from the map and paste only the part you want to discuss.
 
 ### How to revisit a decision
@@ -143,6 +149,12 @@ In **Strategic advisor**, choose an approved strategy if you have one. Record th
 ### How to keep meeting
 
 Open **Follow-through**, choose a rhythm and record a review. Reschedule or pause whenever you want. The workbook suggests a date. Its calendar download is a single all-day ICS file without invitees. Import it yourself to add it. Check your calendar’s default notification settings. Search **My notes** by title, date or chapter.
+
+### How to see what changed over a year
+
+Keep your first dated, approved strategy. When you’re ready, open it, select **New version** and check every statement again. In **Evolution**, select two approved strategies with different dates. See which words stayed the same and where you still need examples. With only one version, you can start there and compare at a later meeting.
+
+**To update**, download the new STUDIO.html and open a copy of your JSON in it. Keep the original separately. Each workbook supports up to 1,000 entries and 8 MiB per file. Opening another workbook replaces this tab’s entries after confirmation.
 
 ## What a conversation feels like
 
@@ -205,6 +217,6 @@ You get an English `START.md` and a private place for your `HANDOFF.md`. The uti
 
 ## About this release
 
-Version 0.8.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
+Version 0.9.0. Behavior varies by assistant. If something doesn't work, describe the step you got stuck on and use a fictional example. GitHub issues are public.
 
 [Product specification](docs/SPEC.md) · [Design decision](docs/decisions/0001-portability.md) · [Validation status](docs/STATE.md) · [MIT license](LICENSE)

@@ -36,6 +36,12 @@ async function run(browser, locale, width){
     const [file] = await Promise.all([locator.page().waitForEvent('download'),locator.click()])
     return readFile(await file.path())
   }
+  await page.locator('#chapters button').nth(7).click()
+  assert.equal(await page.locator('#field-before').count(),0)
+  await page.click('#lang')
+  await page.click('#lang')
+  await page.click('#form button.primary')
+  assert.ok(await page.locator('#field-quality').isVisible())
   const marker='<img src=x onerror=alert(1)>'
   let total=0
   for (const [chapter, values, after] of fixture) {
@@ -102,6 +108,11 @@ async function run(browser, locale, width){
   strategyPage.setDefaultTimeout(4000)
   await strategyPage.goto(url)
   await strategyPage.setInputFiles('#file',file)
+  const newer=JSON.parse(saved).records.find(r=>r.kind==='strategy' && r.values.previous)
+  await strategyPage.locator('#history button').filter({hasText:newer.values.title}).first().click()
+  await strategyPage.click('button.compare')
+  assert.equal(await strategyPage.inputValue('#field-before'),newer.values.previous)
+  assert.equal(await strategyPage.inputValue('#field-after'),newer.id)
   const strategy=JSON.parse(saved).records.find(r=>r.kind==='strategy' && r.values.approved)
   await strategyPage.locator('#history button').filter({hasText:strategy.values.title}).first().click()
   await strategyPage.locator('#tools > button.primary').click()

@@ -1,12 +1,12 @@
-# Release status · 0.8.0
+# Release status · 0.9.0
 
 Обновлено: 2026-12-31
 
-[Release 0.8.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.8.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
+[Release 0.9.0](https://github.com/dkomratov/personal-strategist/releases/tag/v0.9.0) · [Scope by release / ТЗ выпусков](VERSIONS.md) · [Runbook](RUNBOOK.md)
 
 ## Scope and validation
 
-Follow-through · Choose a review rhythm from weekly to yearly. Revisit a test, pause or set a new date.
+Evolution · Compare dated accounts in your own words. Separate what changed from what held steady and what remains unclear.
 
 Every version includes English and Russian standalone guides, the same portable skill and an optional offline workbook. See [the original design](decisions/0001-portability.md). Personal notes stay outside the distribution. Check [the version history](https://github.com/dkomratov/personal-strategist/releases) for earlier features.
 
@@ -14,7 +14,7 @@ The checks use fictional data. They cover generated files, local links, installa
 
 ## Сейчас
 
-Версия 0.8.0 · Сопровождение. Выбери ритм встреч от недели до года. Обсуди результат пробы, возьми паузу или выбери следующую дату.
+Версия 0.9.0 · Эволюция. Сравни свои ответы за разные годы. Отметь, что изменилось, что сохранилось и чего еще не знаешь.
 
 ## Сделано и проверено
 

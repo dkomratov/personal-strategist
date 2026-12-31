@@ -146,6 +146,12 @@ function render(draft=null) {
 }
 function buildForm(draft) {
   const form=$('form');
+  if(active.id==='evolution' && new Set(records.filter(r=>r.kind==='strategy' && r.values.approved).map(r=>r.day)).size<2){
+    form.append(make('p',t('You need two approved versions with different dates. Keep one today and return when something changes. You can also open a saved workbook above.',
+      'Нужны две подтвержденные стратегии с разными датами. Сохрани первую сейчас и вернись, когда появятся перемены. Если есть сохраненная тетрадь, открой ее выше.')),
+      button(t('Go to Personal strategy','Перейти к личной стратегии'),()=>select(byKind('strategy')),'primary'));
+    return;
+  }
   for(const [key,label,type,required] of allFields(active)){
     const box=make('div',undefined,'field'+(type==='check'?' check':''));
     const cap=make('label',t(...label)+(required?' *':''));
@@ -268,6 +274,12 @@ function show(r) {
       window.print();
     }));
     actions.prepend(group);
+    const old=earlier.find(item=>item.id===r.values.previous && item.kind==='strategy' && item.values.approved);
+    if(old && old.day<r.day){
+      actions.append(button(t('Compare these versions','Сравнить эти версии'),()=>{
+        select(byKind('evolution'),null,{day:today(),title:r.title,before:old.id,after:r.id});
+      },'compare'));
+    }
   }
   if(r.kind==='review'){
     actions.append(button(t('Start another review','Начать новый обзор'),()=>{
@@ -336,7 +348,7 @@ $('file').onchange=async e=>{
   }
 };
 $('lang').onclick=()=>{
-  const draft=current?null:valuesOf($('form'),true);
+  const draft=current || !$('field-day') ? null : valuesOf($('form'),true);
   if(draft && active.id==='decision') draft.actualFor=$('field-original').dataset.actualFor;
   language=t('ru','en'); render(draft);
 };

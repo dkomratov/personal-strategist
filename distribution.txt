@@ -8,6 +8,8 @@ START.md
 START.ru.md
 STUDIO.html
 VERSION
+assets/map.png
+assets/map.ru.png
 assets/route.ru.svg
 assets/route.svg
 distribution.txt
@@ -34,6 +36,7 @@ studio/chapters/05.js
 studio/chapters/06.js
 studio/chapters/07.js
 studio/chapters/08.js
+studio/chapters/09.js
 studio/launch.js
 studio/map.css
 studio/map.js
@@ -49,6 +52,7 @@ tests/modes/05.cjs
 tests/modes/06.cjs
 tests/modes/07.cjs
 tests/modes/08.cjs
+tests/modes/09.cjs
 tests/run.cjs
 tests/test_distribution.py
 tests/test_setup.py

@@ -76,4 +76,20 @@ module.exports = [
       assert.match(text,/UID:[^\r\n]+\r\nDTSTAMP:\d{8}T\d{6}Z\r\n/)
       assert.doesNotMatch(text,/choir|later group|ATTENDEE|VALARM|DESCRIPTION|ORGANIZER|RRULE|METHOD:/i)
     }],
+  [6, {day:'2026-05-02',title:'A later rehearsal',quality:'I want to be dependable.',
+    principle:'I protect a rehearsal after breakfast.',boundary:'I will not give up sleep.',
+    action:'On Thursday I will try the later group.',result:'I finish work with enough energy to sing again.',
+    review:'2026-05-16',wishes:'I want to sing with others.',future:'I eat breakfast before rehearsal.',
+    previous:'r8',approved:true}],
+  [9, {day:'2026-05-03',title:'What changed after a month',before:'r8',after:'r12',episode:'r3',
+    priority:'I want to protect my energy.',lesson:'I noticed the cost of the early bus.',
+    correction:'I still love singing at a later hour.',open:'Can I keep this routine in winter?'},
+    async ({assert,page,locale})=>{
+      const text=await page.locator('#output').innerText()
+      for(const item of ['2026-04-02','2026-05-02','I want to be dependable.',
+        'On Tuesday I will join one morning rehearsal.','On Thursday I will try the later group.',
+        'I want to protect my energy.','Can I keep this routine in winter?',
+        locale.startsWith('ru')?'Где не хватает данных':'Missing information']) assert.ok(text.includes(item),item)
+      assert.doesNotMatch(text,/Music no longer mattered|I missed three rehearsals|Private choir review/)
+    }],
 ]
